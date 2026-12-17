@@ -1,0 +1,68 @@
+{
+  "sub_periods": [],
+  "branch_groups": [],
+  "title_official": "12월 종합 혜택 안내 — 가전",
+  "limits": {
+    "per_person": null,
+    "first_come": null
+  },
+  "verified_at": "2026-12-17T11:45:00+09:00",
+  "last_changed_at": "2026-12-17T11:45:00+09:00",
+  "verification_state": "verified",
+  "data_kind": "verified",
+  "id": "hyundai-card-2026-12-appliance-billing",
+  "dept": "card",
+  "issuer": "hyundai",
+  "title": "현대카드 12월 가전 7% 청구할인 (50만원 이상)",
+  "start_date": "2026-12-01",
+  "end_date": "2026-12-31",
+  "tiers": [
+    {
+      "rule_id": "app7",
+      "branch_group": null,
+      "sub_period": null,
+      "threshold_krw": 500000,
+      "upper_krw": null,
+      "benefit_form": "billing_discount",
+      "value_krw": null,
+      "rate_pct": 7,
+      "unit_label": null,
+      "basis": "single_receipt",
+      "scope": "category",
+      "evidence": "50만원 이상 결제 시 7% 청구 할인 12. 1 ~ 12. 31 / 월 100만원 한도 / 오프라인 매장 제외 / 무이자 할부와 중복 적용 가능 / 간편결제 서비스 이용 시 혜택 제외"
+    }
+  ],
+  "exclusions": [
+    "오프라인 매장은 제외",
+    "간편결제 서비스 이용 시 혜택 제외",
+    "월 100만원 한도",
+    "법인·체크·하이브리드·Gift카드는 제외",
+    "M포인트·X캐시백·마일리지 등 모든 적립·할인과 중복 불가",
+    "환금성 상품 등 특정 상품 제외"
+  ],
+  "requirements": [
+    "모든 현대카드(법인·체크·하이브리드·Gift카드 제외)",
+    "가전 50만원 이상 결제",
+    "2026-12-01~12-31"
+  ],
+  "source_url": "https://www.hyundaicard.com/cpb/ev/CPBEV0101_06.hc?bnftWebEvntCd=XV1005&searchWord=%EC%A2%85%ED%95%A9",
+  "sources": [
+    {
+      "url": "https://www.hyundaicard.com/cpb/ev/CPBEV0101_06.hc?bnftWebEvntCd=XV1005&searchWord=%EC%A2%85%ED%95%A9",
+      "publisher": "현대카드",
+      "title": "12월 종합 혜택 안내 — 현대카드",
+      "source_class": "S1",
+      "retrieved_at": "2026-12-17T11:45:00+09:00"
+    }
+  ],
+  "evidence": "원문: “12월 종합 혜택 안내 / 기간 2026. 12. 1 ~ 12. 31(대상점별 기간 상이) / 대상 카드 모든 현대카드(법인·체크·하이브리드·Gift카드 제외) / 가전: 50만원 이상 결제 시 7% 청구 할인 12. 1 ~ 12. 31 / 월 100만원 한도 / 오프라인 매장 제외 / 무이자 할부와 중복 적용 가능 / 간편결제 서비스 이용 시 혜택 제외” / “할인 및 무이자 할부 이용 시 M포인트·X캐시백·신세계포인트·코스트코 리워드 포인트·스마일캐시·마일리지 등 모든 적립 및 할인 제외됩니다. 환금성 상품 등 특정 상품은 혜택에서 제외됩니다.”",
+  "status": "active",
+  "changelog": [
+    {
+      "at": "2026-12-17T11:45:00+09:00",
+      "field": "initial",
+      "summary": "현대카드 공식 이벤트 페이지 가전 항목 원문 기준 최초 등록",
+      "source_url": "https://www.hyundaicard.com/cpb/ev/CPBEV0101_06.hc?bnftWebEvntCd=XV1005&searchWord=%EC%A2%85%ED%95%A9"
+    }
+  ]
+}

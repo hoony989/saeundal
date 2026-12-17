@@ -1,0 +1,81 @@
+{
+  "sub_periods": [],
+  "branch_groups": [],
+  "title_official": "롯데백화점 당일 삼성/LG전자 구매시 최대 9.5% 롯데상품권 증정",
+  "limits": {
+    "per_person": null,
+    "first_come": null
+  },
+  "verified_at": "2026-12-17T11:45:00+09:00",
+  "last_changed_at": "2026-12-17T11:45:00+09:00",
+  "verification_state": "verified",
+  "data_kind": "verified",
+  "id": "lotte-2026-12-kb-mobile-giftcard",
+  "dept": "lotte",
+  "issuer": "kb",
+  "title": "KB국민카드 롯데백화점 브랜드 합산 롯데모바일상품권 (12월 18~20일)",
+  "start_date": "2026-12-18",
+  "end_date": "2026-12-20",
+  "tiers": [
+    {
+      "rule_id": "m30",
+      "branch_group": null,
+      "sub_period": null,
+      "threshold_krw": 300000,
+      "upper_krw": 599999,
+      "benefit_form": "mobile_gift_card",
+      "value_krw": 20000,
+      "rate_pct": null,
+      "unit_label": "원",
+      "basis": "same_day",
+      "scope": "all_brands",
+      "evidence": "[전점] 브랜드 합산 30/60만원 이상 결제 시 구간 별 2/4만 롯데모바일상품권 증정"
+    },
+    {
+      "rule_id": "m60",
+      "branch_group": null,
+      "sub_period": null,
+      "threshold_krw": 600000,
+      "upper_krw": null,
+      "benefit_form": "mobile_gift_card",
+      "value_krw": 40000,
+      "rate_pct": null,
+      "unit_label": "원",
+      "basis": "same_day",
+      "scope": "all_brands",
+      "evidence": "[전점] 브랜드 합산 30/60만원 이상 결제 시 구간 별 2/4만 롯데모바일상품권 증정"
+    }
+  ],
+  "exclusions": [
+    "KB국민 기업·비씨·선불카드는 제외",
+    "타 할인·사은행사와 중복 적용 불가(영수증 1개당 1행사만 참여)",
+    "일부 상품은 50% 인정 또는 적용 불가(롯데백화점 사은행사 기준)",
+    "당일 영수증에 한해 합산 가능하며 영수증 분할·구매 취소 시 합산 불가, 점포별 합산 불가"
+  ],
+  "requirements": [
+    "KB국민카드 전회원",
+    "롯데백화점 전점",
+    "브랜드 합산 30/60만원 이상 결제",
+    "2026-12-18~12-20 결제분"
+  ],
+  "source_url": "https://m.kbcard.com/BON/DVIEW/MBBMCXHIABNC0023?%EC%9D%B4%EB%B2%A4%ED%8A%B8%EC%9D%BC%EB%A0%A8%EB%B2%88%ED%98%B8=8031",
+  "sources": [
+    {
+      "url": "https://m.kbcard.com/BON/DVIEW/MBBMCXHIABNC0023?%EC%9D%B4%EB%B2%A4%ED%8A%B8%EC%9D%BC%EB%A0%A8%EB%B2%88%ED%98%B8=8031",
+      "publisher": "KB국민카드",
+      "title": "롯데백화점 당일 삼성/LG전자 구매시 최대 9.5% 롯데상품권 증정",
+      "source_class": "S1",
+      "retrieved_at": "2026-12-17T11:45:00+09:00"
+    }
+  ],
+  "evidence": "원문: “행사내용2 [전점] 브랜드 합산 30/60만원 이상 결제 시 구간 별 2/4만 롯데모바일상품권 증정 ※ 행사기간: ’26.12.18~12.20 ※ 행사점: 롯데백화점 전점” / “행사기간 26.12.01 ~ 26.12.31 / 행사대상 KB국민카드 전회원(단, KB국민 기업, 비씨 및 선불카드 제외)” / “타 할인 및 사은행사와 중복 적용 불가 (영수증 1개당 1행사 참여 가능) / 당일 영수증에 한해 합산 가능 (영수증 분할 및 구매 취소 시 합산불가, 점포별 합산불가)”",
+  "status": "upcoming",
+  "changelog": [
+    {
+      "at": "2026-12-17T11:45:00+09:00",
+      "field": "initial",
+      "summary": "KB국민카드 공식 이벤트 페이지 행사내용2 원문 기준 최초 등록(구간 2개)",
+      "source_url": "https://m.kbcard.com/BON/DVIEW/MBBMCXHIABNC0023?%EC%9D%B4%EB%B2%A4%ED%8A%B8%EC%9D%BC%EB%A0%A8%EB%B2%88%ED%98%B8=8031"
+    }
+  ]
+}

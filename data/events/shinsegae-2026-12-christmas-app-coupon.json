@@ -1,0 +1,65 @@
+{
+  "sub_periods": [],
+  "branch_groups": [],
+  "title_official": "크리스마스 앳 신세계(CHRISTMAS AT SHINSEGAE)",
+  "limits": {
+    "per_person": null,
+    "first_come": null
+  },
+  "verified_at": "2026-12-17T11:45:00+09:00",
+  "last_changed_at": "2026-12-17T11:45:00+09:00",
+  "verification_state": "verified",
+  "data_kind": "verified",
+  "id": "shinsegae-2026-12-christmas-app-coupon",
+  "dept": "shinsegae",
+  "issuer": "shinsegae",
+  "title": "크리스마스 앳 신세계 — 코스메틱·잡화 1만 5천원 할인쿠폰 (2026년 12월)",
+  "start_date": "2026-12-13",
+  "end_date": "2026-12-25",
+  "tiers": [
+    {
+      "rule_id": "c30",
+      "branch_group": null,
+      "sub_period": null,
+      "threshold_krw": 300000,
+      "upper_krw": null,
+      "benefit_form": "coupon",
+      "value_krw": 15000,
+      "rate_pct": null,
+      "unit_label": "원",
+      "basis": "single_receipt",
+      "scope": "category",
+      "evidence": "코스메틱과 잡화 브랜드에서 신세계 제휴카드로 30만원 이상 결제 시 사용할 수 있는 1만 5천원 할인 쿠폰"
+    }
+  ],
+  "exclusions": [
+    "이 1만 5천원 할인쿠폰은 코스메틱·잡화 브랜드에서만 사용 가능",
+    "신세계 제휴카드로 결제해야 사용 가능",
+    "신세계백화점 앱에서 쿠폰을 받아야 하며 2026-12-25까지 사용 가능",
+    "F&B·와인·리빙 장르 쿠폰은 별도 제공되며 이 쿠폰과 조건이 다름"
+  ],
+  "requirements": [
+    "신세계백화점 앱에서 쿠폰 수령",
+    "코스메틱·잡화 브랜드에서 신세계 제휴카드로 30만원 이상 결제"
+  ],
+  "source_url": "https://www.shinsegaegroupnewsroom.com/shinsegae-department-store-launches-christmas-themed-year-end-event/",
+  "sources": [
+    {
+      "url": "https://www.shinsegaegroupnewsroom.com/shinsegae-department-store-launches-christmas-themed-year-end-event/",
+      "publisher": "신세계백화점(신세계그룹 뉴스룸)",
+      "title": "신세계 앱에서 선물 고민 끝… 신세계百, ‘연말 맞이’ 크리스마스 테마 행사 연다",
+      "source_class": "S1",
+      "retrieved_at": "2026-12-17T11:45:00+09:00"
+    }
+  ],
+  "evidence": "원문: “신세계백화점은 오는 25일까지 크리스마스 테마 행사 ‘크리스마스 앳 신세계(CHRISTMAS AT SHINSEGAE)’를 열고 본격적인 연말 쇼핑 수요 공략에 나선다.” / “코스메틱과 잡화 브랜드에서 신세계 제휴카드로 30만원 이상 결제 시 사용할 수 있는 1만 5천원 할인 쿠폰과 F&B·와인·리빙 장르의 할인 쿠폰도 각각 제공한다. 쿠폰은 오는 25일까지 신세계백화점 애플리케이션(APP)에서 받아 사용할 수 있다.”",
+  "status": "active",
+  "changelog": [
+    {
+      "at": "2026-12-17T11:45:00+09:00",
+      "field": "initial",
+      "summary": "신세계그룹 뉴스룸 공식 보도자료 원문 기준 최초 등록",
+      "source_url": "https://www.shinsegaegroupnewsroom.com/shinsegae-department-store-launches-christmas-themed-year-end-event/"
+    }
+  ]
+}

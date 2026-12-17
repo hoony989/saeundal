@@ -1,0 +1,133 @@
+{
+  "sub_periods": [],
+  "branch_groups": [
+    {
+      "id": "A",
+      "branches": [
+        "압구정 본점",
+        "무역센터점",
+        "더현대 서울"
+      ]
+    }
+  ],
+  "title_official": "현대백화점 구매금액대별 12.5% 상당 H.Point 적립",
+  "limits": {
+    "per_person": null,
+    "first_come": null
+  },
+  "verified_at": "2026-12-17T11:45:00+09:00",
+  "last_changed_at": "2026-12-17T11:45:00+09:00",
+  "verification_state": "verified",
+  "data_kind": "verified",
+  "id": "hyundai-2026-12-kb-hpoint-apartment-appliance",
+  "dept": "hyundai",
+  "issuer": "kb",
+  "title": "KB국민카드 현대백화점 신규입주아파트 가전 H.Point 12.5% 적립 (2026년 12월)",
+  "start_date": "2026-12-01",
+  "end_date": "2026-12-31",
+  "tiers": [
+    {
+      "rule_id": "apt3",
+      "branch_group": "A",
+      "sub_period": null,
+      "threshold_krw": 3000000,
+      "upper_krw": 4999999,
+      "benefit_form": "point",
+      "value_krw": 375000,
+      "rate_pct": null,
+      "unit_label": "P",
+      "basis": "same_day",
+      "scope": "category",
+      "evidence": "[신규입주아파트_삼성∙LG 가전] 3/5/10/15/20백만원 이상 구매 시 12.5%(37.5/62.5/125/187.5/250만) H.Point 적립"
+    },
+    {
+      "rule_id": "apt5",
+      "branch_group": "A",
+      "sub_period": null,
+      "threshold_krw": 5000000,
+      "upper_krw": 9999999,
+      "benefit_form": "point",
+      "value_krw": 625000,
+      "rate_pct": null,
+      "unit_label": "P",
+      "basis": "same_day",
+      "scope": "category",
+      "evidence": "[신규입주아파트_삼성∙LG 가전] 3/5/10/15/20백만원 이상 구매 시 12.5%(37.5/62.5/125/187.5/250만) H.Point 적립"
+    },
+    {
+      "rule_id": "apt10",
+      "branch_group": "A",
+      "sub_period": null,
+      "threshold_krw": 10000000,
+      "upper_krw": 14999999,
+      "benefit_form": "point",
+      "value_krw": 1250000,
+      "rate_pct": null,
+      "unit_label": "P",
+      "basis": "same_day",
+      "scope": "category",
+      "evidence": "[신규입주아파트_삼성∙LG 가전] 3/5/10/15/20백만원 이상 구매 시 12.5%(37.5/62.5/125/187.5/250만) H.Point 적립"
+    },
+    {
+      "rule_id": "apt15",
+      "branch_group": "A",
+      "sub_period": null,
+      "threshold_krw": 15000000,
+      "upper_krw": 19999999,
+      "benefit_form": "point",
+      "value_krw": 1875000,
+      "rate_pct": null,
+      "unit_label": "P",
+      "basis": "same_day",
+      "scope": "category",
+      "evidence": "[신규입주아파트_삼성∙LG 가전] 3/5/10/15/20백만원 이상 구매 시 12.5%(37.5/62.5/125/187.5/250만) H.Point 적립"
+    },
+    {
+      "rule_id": "apt20",
+      "branch_group": "A",
+      "sub_period": null,
+      "threshold_krw": 20000000,
+      "upper_krw": null,
+      "benefit_form": "point",
+      "value_krw": 2500000,
+      "rate_pct": null,
+      "unit_label": "P",
+      "basis": "same_day",
+      "scope": "category",
+      "evidence": "[신규입주아파트_삼성∙LG 가전] 3/5/10/15/20백만원 이상 구매 시 12.5%(37.5/62.5/125/187.5/250만) H.Point 적립"
+    }
+  ],
+  "exclusions": [
+    "래미안 트리니원·디에이치방배·디에이치클래스트 신규 입주 아파트 고객이 아니면 적립 대상이 아님(현대백화점 H.Point 내 아파트 클럽으로 입주민 판별)",
+    "KB국민 기업·비씨·선불카드는 제외",
+    "일부 상품은 50% 인정 또는 적용 불가(현대백화점 사은행사 기준)",
+    "타 할인·사은행사와 중복 적용 불가(영수증 1개당 1행사만 참여)",
+    "당일 영수증에 한해 합산 가능하며 영수증 분할·구매 취소 시 합산 불가, 점포별 합산 불가"
+  ],
+  "requirements": [
+    "KB국민카드 결제",
+    "현대백화점 압구정 본점·무역센터점·더현대 서울",
+    "삼성·LG 가전 3/5/10/15/20백만원 이상 구매",
+    "해당 신규 입주 아파트 단지 입주민"
+  ],
+  "source_url": "https://m.kbcard.com/BON/DVIEW/MBBMCXHIABNC0023?%EC%9D%B4%EB%B2%A4%ED%8A%B8%EC%9D%BC%EB%A0%A8%EB%B2%88%ED%98%B8=8039",
+  "sources": [
+    {
+      "url": "https://m.kbcard.com/BON/DVIEW/MBBMCXHIABNC0023?%EC%9D%B4%EB%B2%A4%ED%8A%B8%EC%9D%BC%EB%A0%A8%EB%B2%88%ED%98%B8=8039",
+      "publisher": "KB국민카드",
+      "title": "현대백화점 구매금액대별 12.5% 상당 H.Point 적립",
+      "source_class": "S1",
+      "retrieved_at": "2026-12-17T11:45:00+09:00"
+    }
+  ],
+  "evidence": "원문: “행사기간 26.12.01 ~ 26.12.31 / 행사대상 KB국민카드 전회원(단, KB국민 기업, 비씨 및 선불카드 제외) / 행사내용3 ※기간: ’26.12.1~12.31 ※ 행사점: 현대백화점 압구정 본점/무역센터점/더현대서울 [신규입주아파트_삼성∙LG 가전] 3/5/10/15/20백만원 이상 구매 시 12.5%(37.5/62.5/125/187.5/250만) H.Point 적립 * 래미안 트리니원/디에이치방배/디에이치클래스트 아파트 신규 입주 아파트 고객에 한해 제공되며, 현대백화점 H.Point 內 아파트 클럽 통해 입주민 판별”",
+  "status": "active",
+  "changelog": [
+    {
+      "at": "2026-12-17T11:45:00+09:00",
+      "field": "initial",
+      "summary": "KB국민카드 공식 이벤트 페이지 행사내용3 원문 기준 최초 등록(구간 5개)",
+      "source_url": "https://m.kbcard.com/BON/DVIEW/MBBMCXHIABNC0023?%EC%9D%B4%EB%B2%A4%ED%8A%B8%EC%9D%BC%EB%A0%A8%EB%B2%88%ED%98%B8=8039"
+    }
+  ]
+}

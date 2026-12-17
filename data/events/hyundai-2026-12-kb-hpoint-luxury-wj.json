@@ -1,0 +1,123 @@
+{
+  "sub_periods": [],
+  "branch_groups": [],
+  "title_official": "현대백화점 구매금액대별 12.5% 상당 H.Point 적립",
+  "limits": {
+    "per_person": null,
+    "first_come": null
+  },
+  "verified_at": "2026-12-17T11:45:00+09:00",
+  "last_changed_at": "2026-12-17T11:45:00+09:00",
+  "verification_state": "verified",
+  "data_kind": "verified",
+  "id": "hyundai-2026-12-kb-hpoint-luxury-wj",
+  "dept": "hyundai",
+  "issuer": "kb",
+  "title": "KB국민카드 현대백화점 명품 워치·주얼리 H.Point 8% 적립 (2026년 12월, 4~10일)",
+  "start_date": "2026-12-04",
+  "end_date": "2026-12-10",
+  "tiers": [
+    {
+      "rule_id": "j2",
+      "branch_group": null,
+      "sub_period": null,
+      "threshold_krw": 2000000,
+      "upper_krw": 2999999,
+      "benefit_form": "point",
+      "value_krw": 160000,
+      "rate_pct": null,
+      "unit_label": "P",
+      "basis": "same_day",
+      "scope": "category",
+      "evidence": "[명품 W&J] 2/3/5/7/10백만원 이상 결제 시 8%(16/24/40/56/80만) H.Point 적립"
+    },
+    {
+      "rule_id": "j3",
+      "branch_group": null,
+      "sub_period": null,
+      "threshold_krw": 3000000,
+      "upper_krw": 4999999,
+      "benefit_form": "point",
+      "value_krw": 240000,
+      "rate_pct": null,
+      "unit_label": "P",
+      "basis": "same_day",
+      "scope": "category",
+      "evidence": "[명품 W&J] 2/3/5/7/10백만원 이상 결제 시 8%(16/24/40/56/80만) H.Point 적립"
+    },
+    {
+      "rule_id": "j5",
+      "branch_group": null,
+      "sub_period": null,
+      "threshold_krw": 5000000,
+      "upper_krw": 6999999,
+      "benefit_form": "point",
+      "value_krw": 400000,
+      "rate_pct": null,
+      "unit_label": "P",
+      "basis": "same_day",
+      "scope": "category",
+      "evidence": "[명품 W&J] 2/3/5/7/10백만원 이상 결제 시 8%(16/24/40/56/80만) H.Point 적립"
+    },
+    {
+      "rule_id": "j7",
+      "branch_group": null,
+      "sub_period": null,
+      "threshold_krw": 7000000,
+      "upper_krw": 9999999,
+      "benefit_form": "point",
+      "value_krw": 560000,
+      "rate_pct": null,
+      "unit_label": "P",
+      "basis": "same_day",
+      "scope": "category",
+      "evidence": "[명품 W&J] 2/3/5/7/10백만원 이상 결제 시 8%(16/24/40/56/80만) H.Point 적립"
+    },
+    {
+      "rule_id": "j10",
+      "branch_group": null,
+      "sub_period": null,
+      "threshold_krw": 10000000,
+      "upper_krw": null,
+      "benefit_form": "point",
+      "value_krw": 800000,
+      "rate_pct": null,
+      "unit_label": "P",
+      "basis": "same_day",
+      "scope": "category",
+      "evidence": "[명품 W&J] 2/3/5/7/10백만원 이상 결제 시 8%(16/24/40/56/80만) H.Point 적립"
+    }
+  ],
+  "exclusions": [
+    "KB국민 기업·비씨·선불카드는 제외",
+    "일부 상품은 50% 인정 또는 적용 불가(현대백화점 사은행사 기준)",
+    "타 할인·사은행사와 중복 적용 불가(영수증 1개당 1행사만 참여)",
+    "당일 영수증에 한해 합산 가능하며 영수증 분할·구매 취소 시 합산 불가, 점포별 합산 불가"
+  ],
+  "requirements": [
+    "KB국민카드 결제",
+    "현대백화점 전 점",
+    "명품 W&J 2/3/5/7/10백만원 이상 결제",
+    "2026-12-04~12-10 결제분"
+  ],
+  "source_url": "https://m.kbcard.com/BON/DVIEW/MBBMCXHIABNC0023?%EC%9D%B4%EB%B2%A4%ED%8A%B8%EC%9D%BC%EB%A0%A8%EB%B2%88%ED%98%B8=8039",
+  "sources": [
+    {
+      "url": "https://m.kbcard.com/BON/DVIEW/MBBMCXHIABNC0023?%EC%9D%B4%EB%B2%A4%ED%8A%B8%EC%9D%BC%EB%A0%A8%EB%B2%88%ED%98%B8=8039",
+      "publisher": "KB국민카드",
+      "title": "현대백화점 구매금액대별 12.5% 상당 H.Point 적립",
+      "source_class": "S1",
+      "retrieved_at": "2026-12-17T11:45:00+09:00"
+    }
+  ],
+  "evidence": "원문: “행사내용2 ※ 기간: ’26.12.4~12.10 ※ 행사점 : 현대백화점 전점 [명품 W&J] 2/3/5/7/10백만원 이상 결제 시 8%(16/24/40/56/80만) H.Point 적립”",
+  "status": "ended",
+  "changelog": [
+    {
+      "at": "2026-12-17T11:45:00+09:00",
+      "field": "initial",
+      "summary": "KB국민카드 공식 이벤트 페이지 행사내용2 [명품 W&J] 원문 기준 최초 등록(구간 5개)",
+      "source_url": "https://m.kbcard.com/BON/DVIEW/MBBMCXHIABNC0023?%EC%9D%B4%EB%B2%A4%ED%8A%B8%EC%9D%BC%EB%A0%A8%EB%B2%88%ED%98%B8=8039"
+    }
+  ]
+}

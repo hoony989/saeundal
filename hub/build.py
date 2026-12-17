@@ -65,6 +65,10 @@ def event_view(event: dict) -> dict:
             }
         )
     first_tile = groups[0]["tiles"][0] if groups and groups[0]["tiles"] else None
+    max_group = max(groups, key=lambda g: g["max_value"]) if groups else None
+    max_text = ""
+    if max_group and max_group["max_value"] > 0:
+        max_text = max_group["max_text"] + (event["tiers"][0].get("unit_label") or "")
     sources = [
         {**s, "display_url": display_url(s["url"]), "retrieved_short": model.dt_short(s["retrieved_at"])}
         for s in event["sources"]
@@ -88,7 +92,7 @@ def event_view(event: dict) -> dict:
         "groups": groups,
         "first_threshold": first_tile["threshold"] if first_tile else "-",
         "first_benefit": first_tile["benefit"] if first_tile else "-",
-        "max_text": (groups[0]["max_text"] + (event["tiers"][0].get("unit_label") or "")) if groups else "-",
+        "max_text": max_text,
         "tiles_text": " / ".join(t["threshold"] + " " + t["benefit"] for g in groups for t in g["tiles"]),
         "tiers": event["tiers"],
         "exclusions": event["exclusions"],
@@ -436,11 +440,16 @@ def build() -> int:
         dept_cards = []
         for slug, info in model.DEPTS.items():
             evs = by_month("dept", slug, cur)
+            best = None
+            for ev in evs:
+                for g in ev["groups"]:
+                    if g["max_value"] > 0 and (best is None or g["max_value"] > best[0]):
+                        best = (g["max_value"], g["max_text"] + (ev["tiers"][0].get("unit_label") or ""))
             dept_cards.append({
                 "slug": slug,
                 "name": info["short"],
                 "count": len(evs),
-                "max_text": max([g["max_text"] + (ev["tiers"][0].get("unit_label") or "") for ev in evs for g in ev["groups"]], default=None),
+                "max_text": best[1] if best else None,
                 "verified": len([e for e in evs if e["verified"]]),
             })
         card_cards = []

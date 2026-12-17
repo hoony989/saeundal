@@ -117,6 +117,8 @@ def benefit_text(tier: dict) -> str:
         return f"상품권 {man(value)} 원"
     if form == "billing_discount":
         return f"{man(value)} 원 청구할인"
+    if form == "coupon":
+        return f"{man(value)} 원 할인쿠폰"
     if form == "gift_item":
         return "사은품 증정"
     return man(value)

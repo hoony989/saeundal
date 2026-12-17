@@ -1,0 +1,107 @@
+{
+  "sub_periods": [],
+  "branch_groups": [],
+  "title_official": "KB PAY앱 청구할인 프로모션",
+  "limits": {
+    "per_person": "1인 1회",
+    "first_come": null
+  },
+  "verified_at": "2026-12-17T11:45:00+09:00",
+  "last_changed_at": "2026-12-17T11:45:00+09:00",
+  "verification_state": "verified",
+  "data_kind": "verified",
+  "id": "hyundai-2026-12-kb-pay-billing",
+  "dept": "hyundai",
+  "issuer": "kb",
+  "title": "KB Pay 현대백화점 청구할인 — 200/300/500/1,000만원 결제 시 6/9/15/30만원 (2026년 12월)",
+  "start_date": "2026-12-01",
+  "end_date": "2026-12-31",
+  "tiers": [
+    {
+      "rule_id": "b200",
+      "branch_group": null,
+      "sub_period": null,
+      "threshold_krw": 2000000,
+      "upper_krw": 2999999,
+      "benefit_form": "billing_discount",
+      "value_krw": 60000,
+      "rate_pct": null,
+      "unit_label": "원",
+      "basis": "single_receipt",
+      "scope": "all_brands",
+      "evidence": "200/300/500/1,000만원 이상 결제 시 6/9/15/30만원 청구 할인"
+    },
+    {
+      "rule_id": "b300",
+      "branch_group": null,
+      "sub_period": null,
+      "threshold_krw": 3000000,
+      "upper_krw": 4999999,
+      "benefit_form": "billing_discount",
+      "value_krw": 90000,
+      "rate_pct": null,
+      "unit_label": "원",
+      "basis": "single_receipt",
+      "scope": "all_brands",
+      "evidence": "200/300/500/1,000만원 이상 결제 시 6/9/15/30만원 청구 할인"
+    },
+    {
+      "rule_id": "b500",
+      "branch_group": null,
+      "sub_period": null,
+      "threshold_krw": 5000000,
+      "upper_krw": 9999999,
+      "benefit_form": "billing_discount",
+      "value_krw": 150000,
+      "rate_pct": null,
+      "unit_label": "원",
+      "basis": "single_receipt",
+      "scope": "all_brands",
+      "evidence": "200/300/500/1,000만원 이상 결제 시 6/9/15/30만원 청구 할인"
+    },
+    {
+      "rule_id": "b1000",
+      "branch_group": null,
+      "sub_period": null,
+      "threshold_krw": 10000000,
+      "upper_krw": null,
+      "benefit_form": "billing_discount",
+      "value_krw": 300000,
+      "rate_pct": null,
+      "unit_label": "원",
+      "basis": "single_receipt",
+      "scope": "all_brands",
+      "evidence": "200/300/500/1,000만원 이상 결제 시 6/9/15/30만원 청구 할인"
+    }
+  ],
+  "exclusions": [
+    "임대 매장 및 상품권 구매는 제외",
+    "기간 중 1인 1회만 참여할 수 있음",
+    "KB Pay 앱에서 KB할인팩 ‘현대백화점 청구할인’ 서비스를 신청하지 않으면 받을 수 없음"
+  ],
+  "requirements": [
+    "KB Pay 앱에서 KB할인팩 ‘현대백화점 청구할인’ 서비스 신청 후 KB국민카드로 결제",
+    "현대백화점 전 점",
+    "행사기간 2026-12-01~12-31 결제분"
+  ],
+  "source_url": "https://www.ehyundai.com/newPortal/SN/SN_0201000.do?branchCd=B00111000&category=event&evntCrdCd=E1102612518634",
+  "sources": [
+    {
+      "url": "https://www.ehyundai.com/newPortal/SN/SN_0201000.do?branchCd=B00111000&category=event&evntCrdCd=E1102612518634",
+      "publisher": "현대백화점",
+      "title": "KB PAY앱 청구할인 프로모션 | 쇼핑뉴스 — 현대백화점",
+      "source_class": "S1",
+      "retrieved_at": "2026-12-17T11:45:00+09:00"
+    }
+  ],
+  "evidence": "원문: “KB국민카드 단독 혜택! 전 품목 최대 30만원 청구 할인 / 기간 12. 01(화) ~ 12. 31(목) / 장소 현대백화점 전 점 / 참여방법 KB Pay 앱에서 KB할인팩 ‘현대백화점 청구할인’ 서비스 신청 후 KB국민 카드로 결제 시 / 참여기준 200/300/500/1,000만원 이상 결제 시 6/9/15/30만원 청구 할인 / 기간 중 1인 1회 참여 가능 / 임대 매장 및 상품권 구매 제외”",
+  "status": "active",
+  "changelog": [
+    {
+      "at": "2026-12-17T11:45:00+09:00",
+      "field": "initial",
+      "summary": "현대백화점 공식 쇼핑뉴스 원문 기준 최초 등록(구간 4개)",
+      "source_url": "https://www.ehyundai.com/newPortal/SN/SN_0201000.do?branchCd=B00111000&category=event&evntCrdCd=E1102612518634"
+    }
+  ]
+}

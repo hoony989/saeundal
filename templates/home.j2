@@ -51,7 +51,7 @@
       {% for ev in events if ev.chip_name in [d.name, '신한', '현대', '삼성', 'KB국민', '하나', '롯데'] and ev.raw.dept == d.slug and month in [ev.start_iso[:7], ev.end_iso[:7]] %}
       <a class="ev" href="/dept/{{ d.slug }}/{{ ev.start_iso[:7] }}/#{{ ev.id }}">
         <div class="ev-t"><span class="issuer {{ ev.chip_cls }}">{{ ev.chip_name }}</span><span class="ev-name">{{ ev.title }}</span><span class="st {{ ev.status.cls }}">{{ ev.status.label }}</span></div>
-        <div class="ev-m"><span class="ev-benefit num">{{ ev.first_threshold }} {{ ev.first_benefit }} · 최대 {{ ev.max_text }}</span><span class="ev-date num">{{ ev.start_short }}~{{ ev.end_short }}</span></div>
+        <div class="ev-m"><span class="ev-benefit num">{{ ev.first_threshold }} {{ ev.first_benefit }}{% if ev.max_text %} · 최대 {{ ev.max_text }}{% endif %}</span><span class="ev-date num">{{ ev.start_short }}~{{ ev.end_short }}</span></div>
       </a>
       {% endfor %}
     </section>
@@ -79,7 +79,7 @@
       {% for ev in recent %}
       <a class="ev" href="/dept/{{ ev.raw.dept }}/{{ ev.start_iso[:7] }}/#{{ ev.id }}">
         <div class="ev-t"><span class="issuer {{ ev.chip_cls }}">{{ ev.chip_name }}</span><span class="ev-name">{{ ev.title }}</span><span class="tag real">실측 확인</span></div>
-        <div class="ev-m"><span class="ev-benefit num">{{ ev.first_threshold }} {{ ev.first_benefit }} · 최대 {{ ev.max_text }}</span><span class="ev-date num">{{ ev.start_iso[:7] }}</span></div>
+        <div class="ev-m"><span class="ev-benefit num">{{ ev.first_threshold }} {{ ev.first_benefit }}{% if ev.max_text %} · 최대 {{ ev.max_text }}{% endif %}</span><span class="ev-date num">{{ ev.start_iso[:7] }}</span></div>
       </a>
       {% endfor %}
     </section>

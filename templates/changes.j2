@@ -1,0 +1,24 @@
+{% extends "base.j2" %}
+{% import "_macros.j2" as m %}
+{% block content %}
+{{ m.crumb(crumbs, path) }}
+    <h1 class="title">변경 이력</h1>
+{{ m.meta_line(verified_iso, verified_full[5:], changed_iso, changed_full[5:], source_count) }}
+
+    <section class="answer" id="answer" aria-label="요약">
+      <div class="answer-head"><span class="lbl">요약</span><span class="src">{{ asof_date }} 기준</span></div>
+      <ol>
+        <li>이 페이지는 <b>행사 데이터가 바뀐 시각</b>만 모은다. 단순 재확인은 남기지 않는다.</li>
+        <li>최초 등록·조건 추가·기간 변경이 표에 시간순으로 쌓인다.</li>
+        <li>같은 내용을 <b>Atom 피드</b>(<span class="mono">/changes/feed.xml</span>)로도 받을 수 있다.</li>
+      </ol>
+    </section>
+
+{{ m.changelog(rows) }}
+
+{{ m.disclaim('변경 이력은 공식 원문 확인 결과만 반영한다.') }}
+
+{{ m.mirror_badges(md_href, json_href) }}
+
+    <footer class="foot"><p>사은달력 · {{ asof_date }} 기준</p></footer>
+{% endblock %}

@@ -1,0 +1,17 @@
+{
+  "month": "2026-12",
+  "state": "collecting",
+  "page_built_at": "2026-12-17T11:04:00+09:00",
+  "note": "공식 이벤트 페이지에서 확인한 행사만 싣습니다. 아직 확인·검수 전인 대상은 '확인 전'으로 표시하고 수치를 비웁니다.",
+  "targets": [
+    { "type": "dept", "slug": "shinsegae", "publisher": "신세계백화점", "url": "https://www.shinsegae.com", "status": "pending_check" },
+    { "type": "dept", "slug": "hyundai", "publisher": "현대백화점", "url": "https://www.ehyundai.com", "status": "pending_check" },
+    { "type": "dept", "slug": "lotte", "publisher": "롯데백화점", "url": "https://www.lotteshopping.com", "status": "pending_check" },
+    { "type": "card", "slug": "shinhan", "publisher": "신한카드", "url": "https://www.shinhancard.com", "status": "pending_check" },
+    { "type": "card", "slug": "hyundai", "publisher": "현대카드", "url": "https://www.hyundaicard.com", "status": "pending_check" },
+    { "type": "card", "slug": "samsung", "publisher": "삼성카드", "url": "https://www.samsungcard.com", "status": "pending_check" },
+    { "type": "card", "slug": "kb", "publisher": "KB국민카드", "url": "https://www.kbcard.com", "status": "pending_check" },
+    { "type": "card", "slug": "lotte", "publisher": "롯데카드", "url": "https://www.lottecard.co.kr", "status": "pending_check" },
+    { "type": "card", "slug": "hana", "publisher": "하나카드", "url": "https://www.hanacard.co.kr", "status": "pending_check" }
+  ]
+}

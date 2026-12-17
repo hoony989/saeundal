@@ -1,0 +1,51 @@
+{
+  "id": "shinsegae-2026-08-shinhan-5mazing",
+  "dept": "shinsegae",
+  "issuer": "shinhan",
+  "title": "신세계 5MAZING CARD FESTA — 워치·주얼리 신백리워드 (2026년 8월)",
+  "title_official": "5MAZING CARD FESTA",
+  "start_date": "2026-08-01",
+  "end_date": "2026-08-31",
+  "sub_periods": [],
+  "branch_groups": [],
+  "tiers": [
+    { "rule_id": "w200", "branch_group": null, "sub_period": null, "threshold_krw": 2000000, "upper_krw": 2999999, "benefit_form": "point", "value_krw": 140000, "rate_pct": null, "unit_label": "R", "basis": "same_day", "scope": "single_brand", "evidence": "워치/주얼리 단일 신세계 제휴 신한카드 당일 200/300/500/1,000/2,000/3,000/5,000만원 이상 결제 시 14/21/35/70/140/210/350만 신백리워드 증정" },
+    { "rule_id": "w300", "branch_group": null, "sub_period": null, "threshold_krw": 3000000, "upper_krw": 4999999, "benefit_form": "point", "value_krw": 210000, "rate_pct": null, "unit_label": "R", "basis": "same_day", "scope": "single_brand", "evidence": "워치/주얼리 단일 신세계 제휴 신한카드 당일 200/300/500/1,000/2,000/3,000/5,000만원 이상 결제 시 14/21/35/70/140/210/350만 신백리워드 증정" },
+    { "rule_id": "w500", "branch_group": null, "sub_period": null, "threshold_krw": 5000000, "upper_krw": 9999999, "benefit_form": "point", "value_krw": 350000, "rate_pct": null, "unit_label": "R", "basis": "same_day", "scope": "single_brand", "evidence": "워치/주얼리 단일 신세계 제휴 신한카드 당일 200/300/500/1,000/2,000/3,000/5,000만원 이상 결제 시 14/21/35/70/140/210/350만 신백리워드 증정" },
+    { "rule_id": "w1000", "branch_group": null, "sub_period": null, "threshold_krw": 10000000, "upper_krw": 19999999, "benefit_form": "point", "value_krw": 700000, "rate_pct": null, "unit_label": "R", "basis": "same_day", "scope": "single_brand", "evidence": "워치/주얼리 단일 신세계 제휴 신한카드 당일 200/300/500/1,000/2,000/3,000/5,000만원 이상 결제 시 14/21/35/70/140/210/350만 신백리워드 증정" },
+    { "rule_id": "w2000", "branch_group": null, "sub_period": null, "threshold_krw": 20000000, "upper_krw": 29999999, "benefit_form": "point", "value_krw": 1400000, "rate_pct": null, "unit_label": "R", "basis": "same_day", "scope": "single_brand", "evidence": "워치/주얼리 단일 신세계 제휴 신한카드 당일 200/300/500/1,000/2,000/3,000/5,000만원 이상 결제 시 14/21/35/70/140/210/350만 신백리워드 증정" },
+    { "rule_id": "w3000", "branch_group": null, "sub_period": null, "threshold_krw": 30000000, "upper_krw": 49999999, "benefit_form": "point", "value_krw": 2100000, "rate_pct": null, "unit_label": "R", "basis": "same_day", "scope": "single_brand", "evidence": "워치/주얼리 단일 신세계 제휴 신한카드 당일 200/300/500/1,000/2,000/3,000/5,000만원 이상 결제 시 14/21/35/70/140/210/350만 신백리워드 증정" },
+    { "rule_id": "w5000", "branch_group": null, "sub_period": null, "threshold_krw": 50000000, "upper_krw": null, "benefit_form": "point", "value_krw": 3500000, "rate_pct": null, "unit_label": "R", "basis": "same_day", "scope": "single_brand", "evidence": "워치/주얼리 단일 신세계 제휴 신한카드 당일 200/300/500/1,000/2,000/3,000/5,000만원 이상 결제 시 14/21/35/70/140/210/350만 신백리워드 증정" }
+  ],
+  "exclusions": [
+    "체크·기업·개인사업자·선불·기프트카드는 제외",
+    "워치/주얼리 외 카테고리는 사은 대상이 아님",
+    "상품권샵·주차장·아카데미·수선실 등 일부 매장은 제외",
+    "쿠폰·세일리지 등 할인을 뺀 카드 승인 금액 기준"
+  ],
+  "requirements": [
+    "신세계 제휴 신한카드로 결제",
+    "워치/주얼리 단일 브랜드·당일 결제 기준",
+    "행사 기간 2026-08-01~08-31 결제분"
+  ],
+  "limits": { "per_person": null, "first_come": null },
+  "source_url": "https://www.shinhancard.com/pconts/html/benefit/event/2014080_2239.html",
+  "sources": [
+    {
+      "url": "https://www.shinhancard.com/pconts/html/benefit/event/2014080_2239.html",
+      "publisher": "신한카드",
+      "title": "5MAZING CARD FESTA 이벤트 안내 (2026.08.20~08.30)",
+      "source_class": "S1",
+      "retrieved_at": "2026-12-17T10:57:00+09:00"
+    }
+  ],
+  "verified_at": "2026-12-17T10:57:00+09:00",
+  "last_changed_at": "2026-12-17T10:57:00+09:00",
+  "evidence": "원문: “워치/주얼리 단일 신세계 제휴 신한카드 당일 200/300/500/1,000/2,000/3,000/5,000만원 이상 결제 시 14/21/35/70/140/210/350만 신백리워드 증정 (2026.08.01~08.31)” / “체크·기업·개인사업자·선불·기프트 카드는 제외됩니다.”",
+  "status": "ended",
+  "verification_state": "verified",
+  "data_kind": "verified",
+  "changelog": [
+    { "at": "2026-12-17T10:57:00+09:00", "field": "initial", "summary": "공식 페이지 원문 기준 최초 등록(구간 7개)", "source_url": "https://www.shinhancard.com/pconts/html/benefit/event/2014080_2239.html" }
+  ]
+}

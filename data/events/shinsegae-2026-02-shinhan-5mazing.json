@@ -1,0 +1,57 @@
+{
+  "id": "shinsegae-2026-02-shinhan-5mazing",
+  "dept": "shinsegae",
+  "issuer": "shinhan",
+  "title": "신세계 5MAZING 카드 페스타 — 신백리워드 사은 (2026년 2월)",
+  "title_official": "신세계백화점 5MAZING 카드 페스타",
+  "start_date": "2026-02-19",
+  "end_date": "2026-03-02",
+  "sub_periods": [
+    { "id": "w1", "label": "신백리워드 사은 1차", "start": "2026-02-19", "end": "2026-02-22" },
+    { "id": "w2", "label": "신백리워드 사은 2차", "start": "2026-02-27", "end": "2026-03-02" }
+  ],
+  "branch_groups": [
+    {
+      "id": "A",
+      "branches": ["강남점", "대구신세계", "대전신세계 Art&Science", "본점", "센텀시티", "타임스퀘어점"]
+    }
+  ],
+  "tiers": [
+    { "rule_id": "t200", "branch_group": "A", "sub_period": null, "threshold_krw": 2000000, "upper_krw": 2999999, "benefit_form": "point", "value_krw": 140000, "rate_pct": null, "unit_label": "R", "basis": "same_day", "scope": "single_brand", "evidence": "당일 200/300/500/1,000만원 이상 전액 결제 시 14/21/35/70만R 혜택 증정" },
+    { "rule_id": "t300", "branch_group": "A", "sub_period": null, "threshold_krw": 3000000, "upper_krw": 4999999, "benefit_form": "point", "value_krw": 210000, "rate_pct": null, "unit_label": "R", "basis": "same_day", "scope": "single_brand", "evidence": "당일 200/300/500/1,000만원 이상 전액 결제 시 14/21/35/70만R 혜택 증정" },
+    { "rule_id": "t500", "branch_group": "A", "sub_period": null, "threshold_krw": 5000000, "upper_krw": 9999999, "benefit_form": "point", "value_krw": 350000, "rate_pct": null, "unit_label": "R", "basis": "same_day", "scope": "single_brand", "evidence": "당일 200/300/500/1,000만원 이상 전액 결제 시 14/21/35/70만R 혜택 증정" },
+    { "rule_id": "t1000", "branch_group": "A", "sub_period": null, "threshold_krw": 10000000, "upper_krw": null, "benefit_form": "point", "value_krw": 700000, "rate_pct": null, "unit_label": "R", "basis": "same_day", "scope": "single_brand", "evidence": "당일 200/300/500/1,000만원 이상 전액 결제 시 14/21/35/70만R 혜택 증정" }
+  ],
+  "exclusions": [
+    "체크·기업·개인사업자·선불·기프트카드는 제외",
+    "식품·생활·코스메틱·일부 해외 유명 브랜드·임대 매장은 제외",
+    "상품권샵·주차장·아카데미·수선실 등 일부 매장은 제외",
+    "쿠폰·세일리지 등 할인을 뺀 카드 승인 금액 기준(할인가 아님)"
+  ],
+  "requirements": [
+    "‘신세계 제휴’ 신한카드로 결제",
+    "단일 브랜드·당일 결제 기준",
+    "대상 점포 6곳(점포군 A) 한정",
+    "행사 하위 기간(2/19~22, 2/27~3/2) 결제분만 해당"
+  ],
+  "limits": { "per_person": "1인 1회", "first_come": null },
+  "source_url": "https://www.shinhancard.com/pconts/html/benefit/event/1237639_2239.html",
+  "sources": [
+    {
+      "url": "https://www.shinhancard.com/pconts/html/benefit/event/1237639_2239.html",
+      "publisher": "신한카드",
+      "title": "신세계백화점 5MAZING 카드 페스타 이벤트 안내 (2026.02.19~03.02)",
+      "source_class": "S1",
+      "retrieved_at": "2026-12-17T10:57:00+09:00"
+    }
+  ],
+  "verified_at": "2026-12-17T10:57:00+09:00",
+  "last_changed_at": "2026-12-17T10:57:00+09:00",
+  "evidence": "원문: “신세계 제휴 신한카드로 당일 200/300/500/1,000만원 이상 전액 결제 시 14/21/35/70만R 혜택 증정 (2.19~22 / 2.27~3.2) / [대상 점포] 강남점·대구신세계·대전신세계 Art&Science·본점·센텀시티·타임스퀘어점 / 식품, 생활, 코스메틱, 일부 해외 유명 브랜드 및 임대 매장 제외 / 체크·기업·개인사업자·선불·기프트카드 제외 / 쿠폰 및 세일리지 등 할인을 제외한 카드 승인 금액 기준”",
+  "status": "ended",
+  "verification_state": "verified",
+  "data_kind": "verified",
+  "changelog": [
+    { "at": "2026-12-17T10:57:00+09:00", "field": "initial", "summary": "공식 페이지 원문 기준 최초 등록(구간 4개·대상 점포 6곳·제외 조건 4개)", "source_url": "https://www.shinhancard.com/pconts/html/benefit/event/1237639_2239.html" }
+  ]
+}

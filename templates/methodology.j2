@@ -1,0 +1,58 @@
+{% extends "base.j2" %}
+{% import "_macros.j2" as m %}
+{% block content %}
+{{ m.crumb(crumbs, path) }}
+    <h1 class="title">수집·검수 방법</h1>
+{{ m.meta_line(verified_iso, verified_full[5:], changed_iso, changed_full[5:], source_count) }}
+
+    <section class="answer" id="answer" aria-label="요약">
+      <div class="answer-head"><span class="lbl">요약</span><span class="src">{{ asof_date }} 기준</span></div>
+      <ol>
+        <li>카드사·백화점 <b>공식 페이지 원문</b>만 근거로 쓰고, 한 행마다 출처 URL과 확인 시각을 단다.</li>
+        <li>확인되지 않은 금액·기간은 싣지 않는다. <b>발표 전 페이지</b>에는 금액이 비어 있고 '발표 전' 표시만 있다.</li>
+        <li>틀린 내용을 찾으면 <b>정정 요청</b>을 받아 원문 확인 후 고치고, 변경 이력에 남긴다.</li>
+      </ol>
+    </section>
+
+    <section class="pitfalls" id="pitfalls" aria-label="틀리기 쉬운 오해">
+      <h2><span class="ico">!</span>이 사이트에 대해 오해하기 쉬운 것</h2>
+      <ul>
+        <li><b>공식 사이트가 아니다</b> — 백화점·카드사와 무관한 정리 사이트이며, 최종 조건은 각 사 공식 안내가 우선한다.</li>
+        <li><b>확인 시각이 다르다</b> — '최종 확인'은 마지막 조회 시각, '마지막 변경'은 실제 조건이 바뀐 시각이다.</li>
+        <li><b>표의 금액은 할인 전 금액이 아니다</b> — 쿠폰·세일리지 등 할인을 뺀 카드 승인 금액 기준으로 계산한 값이다.</li>
+        <li><b>없는 행사를 '없다'고 단정하지 않는다</b> — 확인 전이면 '확인 전'으로 표시한다.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="how" aria-label="수집·검수 절차">
+      <div class="sec-h"><h2>절차</h2><span class="meta2">1단계</span></div>
+      <div class="tblwrap">
+        <table class="tbl">
+          <thead><tr><th class="c-item" scope="col">단계</th><th scope="col">내용</th></tr></thead>
+          <tbody>
+            <tr><td class="c-item">수집</td><td>카드사·백화점 공식 이벤트 페이지에서 조건·기간·제외 항목을 읽는다.</td></tr>
+            <tr><td class="c-item">구조화</td><td>행사 1건을 JSON(<span class="mono">event.v1</span>)으로 옮기고, 구간·제외·산정 기준을 필드로 나눈다.</td></tr>
+            <tr><td class="c-item">검증</td><td>스키마와 규칙(날짜 순서, 구간 단조 증가, 출처·근거 존재)을 자동 검사한다.</td></tr>
+            <tr><td class="c-item">게시</td><td>검수를 마친 <b>실측 확인</b> 행사만 금액을 노출한다.</td></tr>
+            <tr><td class="c-item">정정</td><td>제보가 오면 원문을 다시 확인하고, 바뀐 값과 시각을 변경 이력에 남긴다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="sec" id="corrections" aria-label="정정 요청">
+      <div class="sec-h"><h2>정정 요청</h2></div>
+      <div class="tblwrap" style="padding:10px 12px">
+        <p style="margin:0;font-size:12px;color:var(--ink2);line-height:1.55">
+          틀린 수치나 빠진 제외 조건을 발견하면 <b>해당 페이지 경로</b>, <b>공식 원문 URL</b>, <b>확인한 시각</b>을 함께 알려 주세요.
+          원문에서 확인되는 내용만 반영하고, 반영 결과는 <a href="/changes/" style="color:var(--accent);font-weight:600">변경 이력</a>에 남깁니다.
+        </p>
+      </div>
+    </section>
+
+{{ m.disclaim('이 사이트는 광고·제휴 링크로 수익을 받지 않는다.') }}
+
+{{ m.mirror_badges(md_href, json_href) }}
+
+    <footer class="foot"><p>사은달력 · {{ asof_date }} 기준</p></footer>
+{% endblock %}

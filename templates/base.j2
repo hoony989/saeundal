@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>{{ title }}</title>
+<meta name="description" content="{{ description }}">
+<link rel="canonical" href="{{ site_base }}{{ path }}">
+<link rel="alternate" type="text/markdown" href="{{ md_href }}">
+<link rel="alternate" type="application/json" href="{{ json_href }}">
+<link rel="stylesheet" href="/static/style.css">
+{% if jsonld %}<script type="application/ld+json">{{ jsonld|safe }}</script>
+{% endif %}</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      {% if back %}<a class="back" href="{{ back }}" aria-label="뒤로">←</a>{% endif %}
+      <span class="mark" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><rect x="1.6" y="3" width="12.8" height="11.4" rx="2.4" stroke="currentColor" stroke-width="1.6"/><path d="M1.6 6.4h12.8M5 1.4v3M11 1.4v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5.2 10.1l1.9 1.9 3.8-3.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span>사은달력</span>
+      {% if not back %}<span class="beta">BETA</span>{% endif %}
+    </div>
+    <span class="asof"><span class="dot"></span><time datetime="{{ asof_date }}">{{ asof_date }} 기준</time></span>
+  </header>
+
+  <main>
+{% block content %}{% endblock %}
+  </main>
+</div>
+</body>
+</html>

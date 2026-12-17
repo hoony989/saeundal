@@ -1,0 +1,44 @@
+# 이 파일은 GitHub App 권한(workflows) 때문에 `.github/workflows/ci.yml`로 바로 올릴 수 없어 보관해 둔 워크플로입니다.
+# 권한이 생기면 아래처럼 옮기면 PR마다 자동 실행됩니다.
+#   git mv docs/ci-workflow.pending.yml .github/workflows/ci.yml
+#   git commit -m "ci: add workflow" && git push
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Validate data (event.v1 schema + rules)
+        run: python -m hub.validate
+
+      - name: Build static site
+        run: python -m hub.build
+
+      - name: Check output (links, HTML, JSON-LD, mirrors, page count)
+        run: python -m hub.check
+
+      - name: Upload dist artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist
+          retention-days: 7

@@ -1,0 +1,50 @@
+{
+  "id": "shinsegae-2026-02-shinhan-5mazing-cashback",
+  "dept": "shinsegae",
+  "issuer": "shinhan",
+  "title": "신세계 제휴 신한카드 2만 원 캐시백 (2026년 2월, 4일간)",
+  "title_official": "단 4일간! 신세계 제휴 신한카드 2만원 캐시백",
+  "start_date": "2026-02-19",
+  "end_date": "2026-02-22",
+  "sub_periods": [],
+  "branch_groups": [
+    {
+      "id": "A",
+      "branches": ["강남점", "대구신세계", "대전신세계 Art&Science", "본점", "센텀시티", "타임스퀘어점"]
+    }
+  ],
+  "tiers": [
+    { "rule_id": "c100", "branch_group": "A", "sub_period": null, "threshold_krw": 1000000, "upper_krw": null, "benefit_form": "cashback", "value_krw": 20000, "rate_pct": null, "unit_label": null, "basis": "same_day", "scope": "single_brand", "evidence": "단일 브랜드 결제 기준 당일 100만원 이상 결제 시 2만원 캐시백, 1인 1회 한정, 체크카드 제외" }
+  ],
+  "exclusions": [
+    "체크카드는 캐시백 대상이 아님",
+    "본인 명의 ‘신세계 제휴’ 신한카드만 인정",
+    "단일 브랜드 결제 기준(여러 브랜드 합산 아님)",
+    "행사 기간 4일(2026-02-19~22)에 한정"
+  ],
+  "requirements": [
+    "본인 명의 신세계 제휴 신한카드",
+    "단일 브랜드·당일 100만 원 이상 결제",
+    "1인 1회"
+  ],
+  "limits": { "per_person": "1인 1회", "first_come": null },
+  "source_url": "https://www.shinhancard.com/pconts/html/benefit/event/1237639_2239.html",
+  "sources": [
+    {
+      "url": "https://www.shinhancard.com/pconts/html/benefit/event/1237639_2239.html",
+      "publisher": "신한카드",
+      "title": "5MAZING 카드 페스타 — 단 4일간! 신세계 제휴 신한카드 2만원 캐시백",
+      "source_class": "S1",
+      "retrieved_at": "2026-12-17T10:57:00+09:00"
+    }
+  ],
+  "verified_at": "2026-12-17T10:57:00+09:00",
+  "last_changed_at": "2026-12-17T10:57:00+09:00",
+  "evidence": "원문: “행사 기간 2026.02.19(목) - 2026.02.22(일) / 행사 기간 내 본인 명의의 신세계 제휴 신한카드로 단일 브랜드 결제 기준 당일 100만원 이상 결제 시 2만원 캐시백 / ※ 1인 1회 한정, 체크카드 제외”",
+  "status": "ended",
+  "verification_state": "verified",
+  "data_kind": "verified",
+  "changelog": [
+    { "at": "2026-12-17T10:57:00+09:00", "field": "initial", "summary": "공식 페이지 원문 기준 최초 등록", "source_url": "https://www.shinhancard.com/pconts/html/benefit/event/1237639_2239.html" }
+  ]
+}

@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# 사은달력 빌드 산출물
+dist/
+__pycache__/
+.venv/

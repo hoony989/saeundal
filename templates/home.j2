@@ -1,0 +1,103 @@
+{% extends "base.j2" %}
+{% import "_macros.j2" as m %}
+{% block content %}
+    <section class="month" aria-label="이번 달 요약">
+      <p class="eyebrow">{{ month_label }}<i>·</i>백화점 3사 · 카드사 6곳</p>
+      <h1>이번 달 확인된 사은행사 <em class="num">{{ verified_count }}</em>건</h1>
+      <div class="stats">
+        <div class="stat on"><span class="stat-n num">{{ verified_count }}</span><span class="stat-l">실측 확인</span></div>
+        <div class="stat up"><span class="stat-n num">{{ dept_cards|sum(attribute='count') }}</span><span class="stat-l">등록 건</span></div>
+        <div class="stat soon"><span class="stat-n num">3</span><span class="stat-l">발표 전 페이지</span></div>
+      </div>
+    </section>
+
+    <nav class="chips" aria-label="백화점·카드사 필터">
+      <a class="chip on" href="/">전체</a>
+      <a class="chip" href="#dept-shinsegae">신세계</a>
+      <a class="chip" href="#dept-hyundai">현대</a>
+      <a class="chip" href="#dept-lotte">롯데</a>
+      <a class="chip" href="#cards">카드사</a>
+    </nav>
+
+    <section class="depts" aria-label="백화점 3사 요약">
+      {% for d in dept_cards %}
+      <a class="dept" href="/dept/{{ d.slug }}/{{ month }}/">
+        <div class="dept-top"><span class="dept-name">{{ d.name }}</span><span class="dept-cnt num">{{ d.count }}건</span></div>
+        <div class="dept-max">최대<b class="num">{{ d.max_text or '—' }}</b></div>
+        <div class="dept-foot">
+          {% if d.verified %}<span class="mini on">확인 {{ d.verified }}</span>{% else %}<span class="mini up">확인 전</span>{% endif %}
+        </div>
+      </a>
+      {% endfor %}
+    </section>
+
+    <div class="sechead">
+      <h2>이번 달 일정</h2>
+      <span>{{ asof_date }} 기준</span>
+    </div>
+
+    {% for d in dept_cards %}
+    <section class="block" id="dept-{{ d.slug }}" aria-label="{{ d.name }}백화점">
+      <div class="block-h">
+        <h3>{{ d.name }}백화점 <span class="cnt num">{{ d.count }}</span></h3>
+        <a class="more" href="/dept/{{ d.slug }}/{{ month }}/">{{ month_label.split(' ')[1] }} 상세 →</a>
+      </div>
+      {% if d.count == 0 %}
+      <div class="ev ev-empty">
+        <div class="ev-t"><span class="st up">확인 전</span><span class="ev-name">이번 달 확인된 행사가 아직 없습니다</span></div>
+        <div class="ev-m"><span class="ev-benefit">공식 페이지 확인·검수 후 표에 올립니다</span><span class="ev-date">—</span></div>
+      </div>
+      {% endif %}
+      {% for ev in events if ev.chip_name in [d.name, '신한', '현대', '삼성', 'KB국민', '하나', '롯데'] and ev.raw.dept == d.slug and month in [ev.start_iso[:7], ev.end_iso[:7]] %}
+      <a class="ev" href="/dept/{{ d.slug }}/{{ ev.start_iso[:7] }}/#{{ ev.id }}">
+        <div class="ev-t"><span class="issuer {{ ev.chip_cls }}">{{ ev.chip_name }}</span><span class="ev-name">{{ ev.title }}</span><span class="st {{ ev.status.cls }}">{{ ev.status.label }}</span></div>
+        <div class="ev-m"><span class="ev-benefit num">{{ ev.first_threshold }} {{ ev.first_benefit }} · 최대 {{ ev.max_text }}</span><span class="ev-date num">{{ ev.start_short }}~{{ ev.end_short }}</span></div>
+      </a>
+      {% endfor %}
+    </section>
+    {% endfor %}
+
+    <div class="sechead" id="cards">
+      <h2>카드사별 이번 달</h2>
+      <span>6곳 · {{ card_cards|sum(attribute='count') }}건</span>
+    </div>
+    <section class="igrid" aria-label="카드사별 이번 달">
+      {% for c in card_cards %}
+      <a class="icard" href="/card/{{ c.slug }}/{{ month }}/">
+        <div class="icard-top">{{ c.name }} <span class="num">{{ c.count }}건</span></div>
+        <div class="icard-max">{% if c.count %}확인 <b>{{ c.count }}건</b>{% else %}<b>확인 전</b>{% endif %}</div>
+      </a>
+      {% endfor %}
+    </section>
+
+    {% if recent %}
+    <div class="sechead">
+      <h2>실측 확인 예시</h2>
+      <span>공식 원문에서 확인한 행사</span>
+    </div>
+    <section class="block" aria-label="실측 확인 행사">
+      {% for ev in recent %}
+      <a class="ev" href="/dept/{{ ev.raw.dept }}/{{ ev.start_iso[:7] }}/#{{ ev.id }}">
+        <div class="ev-t"><span class="issuer {{ ev.chip_cls }}">{{ ev.chip_name }}</span><span class="ev-name">{{ ev.title }}</span><span class="tag real">실측 확인</span></div>
+        <div class="ev-m"><span class="ev-benefit num">{{ ev.first_threshold }} {{ ev.first_benefit }} · 최대 {{ ev.max_text }}</span><span class="ev-date num">{{ ev.start_iso[:7] }}</span></div>
+      </a>
+      {% endfor %}
+    </section>
+    {% endif %}
+
+    <section class="mirror" aria-label="AI·개발자용 미러">
+      <h2>AI·개발자용 미러</h2>
+      <div class="mbadges">
+        <a class="mb" href="/api/v1/events.json"><b>{ }</b>events.json</a>
+        <a class="mb" href="/index.md"><b>MD</b>index.md</a>
+        <a class="mb" href="/changes/feed.xml"><b>XML</b>변경 이력</a>
+        <a class="mb" href="/sources/"><b>SRC</b>출처</a>
+      </div>
+      <p>표·요약과 같은 내용을 JSON·Markdown으로 바로 열 수 있습니다. 확인 시각과 출처 URL을 함께 담습니다.</p>
+    </section>
+
+    <footer class="foot">
+      <p>사은달력은 백화점·카드사와 무관한 비공식 정리 사이트입니다. 혜택은 각 사 공식 안내가 우선합니다.</p>
+      <p class="foot-meta">{{ asof_date }} 기준 · 확인되지 않은 수치는 싣지 않습니다</p>
+    </footer>
+{% endblock %}

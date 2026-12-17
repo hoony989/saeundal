@@ -1,0 +1,116 @@
+{% macro crumb(items, path) %}
+    <nav class="crumb" aria-label="경로">
+      {% for it in items %}{% if not loop.first %}<i>›</i>{% endif %}{% if it.get('href') %}<a href="{{ it.href }}">{{ it.label }}</a>{% elif it.get('current') %}<span class="cur">{{ it.label }}</span>{% else %}<span>{{ it.label }}</span>{% endif %}{% endfor %}
+      <span class="path">{{ path }}</span>
+    </nav>
+{% endmacro %}
+
+{% macro meta_line(verified_at, verified_short, changed_at, changed_short, source_count) %}
+    <p class="meta">
+      <span>최종 확인 <b><time datetime="{{ verified_at }}">{{ verified_short }}</time></b></span>
+      <span>마지막 변경 <b><time datetime="{{ changed_at }}">{{ changed_short }}</time></b></span>
+      <span>공식 출처 <b>{{ source_count }}</b></span>
+      <span>비공식 정리</span>
+    </p>
+{% endmacro %}
+
+{% macro answer(lines, checked_label) %}
+    <section class="answer" id="answer" aria-label="3줄 답변">
+      <div class="answer-head"><span class="lbl">3줄 답변</span><span class="src">{{ checked_label }}</span></div>
+      <ol>
+        {% for line in lines %}<li>{{ line|safe }}</li>
+        {% endfor %}
+      </ol>
+    </section>
+{% endmacro %}
+
+{% macro pitfalls(items) %}
+    <section class="pitfalls" id="pitfalls" aria-label="틀리기 쉬운 제외 조건">
+      <h2><span class="ico">!</span>틀리기 쉬운 제외 조건</h2>
+      <ul>
+        {% for it in items %}<li>{{ it|safe }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+{% endmacro %}
+
+{% macro changelog(rows) %}
+    <section class="sec" id="changelog" aria-label="변경 이력">
+      <div class="sec-h"><h2>변경 이력</h2><span class="meta2">{% if rows %}마지막 변경 {{ rows[0].at_short }}{% else %}변경 없음{% endif %}</span></div>
+      {% if not rows %}
+      <div class="tblwrap" style="padding:10px 12px">
+        <p style="margin:0;font-size:12px;color:var(--ink2);line-height:1.55">아직 기록된 변경이 없습니다. 조건이 확인·정정되면 이 표에 일시와 함께 남깁니다.</p>
+      </div>
+      {% else %}
+      <div class="tblwrap">
+        <table class="tbl">
+          <thead><tr><th class="c-time" scope="col">일시</th><th class="c-item" scope="col">항목</th><th scope="col">변경 내용</th></tr></thead>
+          <tbody>
+            {% for r in rows %}
+            <tr>
+              <td class="c-time"><time datetime="{{ r.at }}">{{ r.at_short }}</time></td>
+              <td class="c-item">{{ r.field_label }}</td>
+              <td>{{ r.summary }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% endif %}
+    </section>
+{% endmacro %}
+
+{% macro sources_list(sources, checked_short) %}
+    <section class="sec" id="sources" aria-label="공식 출처">
+      <div class="sec-h"><h2>공식 출처 <span style="font-size:11px;color:var(--mute);font-weight:600">{{ sources|length }}건</span></h2><span class="meta2">{{ checked_short }} 확인</span></div>
+      {% for s in sources %}
+      <div class="src-item">
+        <div class="src-top"><span class="src-pub">{{ s.publisher }}</span><span class="src-when">{{ s.retrieved_short }} 확인</span></div>
+        {% if s.get('title') %}<div class="src-title">{{ s.title }}</div>{% endif %}
+        <a class="src-url" href="{{ s.url }}" rel="nofollow noopener">{{ s.display_url }}</a>
+      </div>
+      {% endfor %}
+    </section>
+{% endmacro %}
+
+{% macro disclaim(extra) %}
+    <section class="disclaim" aria-label="면책">
+      <p>사은달력은 백화점·카드사와 무관한 <b>비공식 정리 사이트</b>입니다. 모든 혜택·기간은 각 사 공식 안내가 우선합니다.{% if extra %} {{ extra|safe }}{% endif %}</p>
+      <p style="margin-top:4px">정정 요청 · 수집·검수 방법 <span class="mono">/about/methodology/</span></p>
+    </section>
+{% endmacro %}
+
+{% macro mirror_badges(md_href, json_href) %}
+    <div class="mbadges" aria-label="AI·개발자용 미러">
+      <a class="mb" href="{{ md_href }}"><b>MD</b>{{ md_href.rstrip('/').rsplit('/', 1)[-1] }}</a>
+      <a class="mb" href="{{ json_href }}"><b>{ }</b>{{ json_href.rstrip('/').rsplit('/', 1)[-1] }}</a>
+      <a class="mb" href="/changes/feed.xml"><b>XML</b>feed.xml</a>
+    </div>
+{% endmacro %}
+
+{% macro monthnav(prev_month, prev_label, next_month, next_label, next_state, kind, slug) %}
+    <nav class="monthnav" aria-label="다른 달">
+      {% if prev_month %}<a href="/{{ kind }}/{{ slug }}/{{ prev_month }}/">← {{ prev_label }}</a>{% else %}<a href="/">← 홈</a>{% endif %}
+      {% if next_month %}<a class="next" href="/{{ kind }}/{{ slug }}/{{ next_month }}/">{{ next_label }}{% if next_state == 'not_announced' %} · 발표 전{% endif %} →</a>{% else %}<a class="next" href="/">홈 →</a>{% endif %}
+    </nav>
+{% endmacro %}
+
+{% macro state_box(kind, checked_short, targets) %}
+    <section class="sec" id="state" aria-label="확인 상태">
+      <div class="sec-h"><h2>확인 상태</h2><span class="meta2">{{ checked_short }} 기준</span></div>
+      <div class="tblwrap">
+        <table class="tbl tbl-state">
+          <thead><tr><th scope="col">대상</th><th scope="col">상태</th><th scope="col">공식 페이지</th></tr></thead>
+          <tbody>
+            {% for t in targets %}
+            <tr>
+              <td class="c-item">{{ t.publisher }}</td>
+              <td>{% if t.status == 'not_announced' %}<span class="tag mock">발표 전</span>{% else %}<span class="tag pending">확인 전</span>{% endif %}</td>
+              <td><a class="src-url" href="{{ t.url }}" rel="nofollow noopener">{{ t.display_url }}</a></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+{% endmacro %}

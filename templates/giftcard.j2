@@ -1,0 +1,62 @@
+{% extends "base.j2" %}
+{% import "_macros.j2" as m %}
+{% block content %}
+{{ m.crumb(crumbs, path) }}
+    <h1 class="title">상품권 환불·유효기간 규정</h1>
+{{ m.meta_line(verified_iso, verified_full[5:], changed_iso, changed_full[5:], source_count) }}
+
+    <section class="answer" id="answer" aria-label="요약">
+      <div class="answer-head"><span class="lbl">요약</span><span class="src">{{ asof_date }} 기준</span></div>
+      <ol>
+        <li>이 페이지는 <b>상품권의 공식 환불·유효기간 규정을 확인하는 방법</b>만 다룬다.</li>
+        <li>규정은 발행사(백화점)와 상품권 종류(지류·모바일·제휴)마다 달라서, <b>발행사 공식 약관</b>을 봐야 한다.</li>
+        <li><b>상품권 현금화·매입 할인(상테크)</b>은 이 사이트에서 다루지 않는다.</li>
+      </ol>
+    </section>
+
+    <section class="pitfalls" id="pitfalls" aria-label="틀리기 쉬운 것">
+      <h2><span class="ico">!</span>틀리기 쉬운 것</h2>
+      <ul>
+        <li><b>'유효기간 5년'을 모든 상품권에 적용하면 안 된다</b> — 발행 형태·약관에 따라 다르다</li>
+        <li><b>구매처와 발행사가 다르다</b> — 환불 창구는 발행사 기준인 경우가 많다</li>
+        <li><b>모바일상품권은 앱 안에서만 확인된다</b> — 종이 상품권과 규정이 다르다</li>
+        <li><b>현금 환불과 상품권 재발행은 다르다</b> — 가능 여부가 약관에 따로 적혀 있다</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="checklist" aria-label="확인 항목">
+      <div class="sec-h"><h2>공식 약관에서 확인할 항목</h2><span class="meta2">1단계 체크리스트</span></div>
+      <div class="tblwrap">
+        <table class="tbl">
+          <thead><tr><th class="c-item" scope="col">항목</th><th scope="col">확인 내용</th></tr></thead>
+          <tbody>
+            <tr><td class="c-item">유효기간</td><td>발행일 기준 기간, 연장 가능 여부, 만료 후 처리(잔액 소멸·환불)</td></tr>
+            <tr><td class="c-item">환불</td><td>환불 가능 조건(미사용·잔액), 수수료, 신청 창구와 필요 서류</td></tr>
+            <tr><td class="c-item">사용처</td><td>사용 가능 점포·매장 범위, 일부 매장 제외 여부</td></tr>
+            <tr><td class="c-item">양도</td><td>명의 변경·양도 가능 여부</td></tr>
+            <tr><td class="c-item">분실</td><td>분실·훼손 시 재발행 가능 여부</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="sec" id="sources" aria-label="공식 출처">
+      <div class="sec-h"><h2>공식 출처</h2><span class="meta2">확인 대상</span></div>
+      <div class="tblwrap">
+        <table class="tbl tbl-state">
+          <thead><tr><th scope="col">발행사</th><th scope="col">공식 페이지</th></tr></thead>
+          <tbody>
+            <tr><td class="c-item">신세계백화점</td><td><a class="src-url" href="https://www.shinsegae.com" rel="nofollow noopener">www.shinsegae.com</a></td></tr>
+            <tr><td class="c-item">현대백화점</td><td><a class="src-url" href="https://www.ehyundai.com" rel="nofollow noopener">www.ehyundai.com</a></td></tr>
+            <tr><td class="c-item">롯데백화점</td><td><a class="src-url" href="https://www.lotteshopping.com" rel="nofollow noopener">www.lotteshopping.com</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+{{ m.disclaim('상품권 규정 원문은 발행사 약관이 우선한다. 이 페이지는 확인 항목만 정리했고, 조항별 요약은 원문 확인 후 추가한다.') }}
+
+{{ m.mirror_badges(md_href, json_href) }}
+
+    <footer class="foot"><p>사은달력 · {{ asof_date }} 기준</p></footer>
+{% endblock %}

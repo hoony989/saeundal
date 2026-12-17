@@ -1,0 +1,24 @@
+{% extends "base.j2" %}
+{% import "_macros.j2" as m %}
+{% block content %}
+{{ m.crumb(crumbs, path) }}
+    <h1 class="title">공식 출처</h1>
+{{ m.meta_line(verified_iso, verified_full[5:], changed_iso, changed_full[5:], sources|length) }}
+
+    <section class="answer" id="answer" aria-label="요약">
+      <div class="answer-head"><span class="lbl">요약</span><span class="src">{{ asof_date }} 기준</span></div>
+      <ol>
+        <li>표에 실린 모든 수치는 <b>아래 공식 페이지 원문</b>에서 확인한 것이다.</li>
+        <li>출처는 <b>카드사·백화점 공식 페이지</b>(S1)만 쓴다. 블로그·커뮤니티 요약은 근거로 쓰지 않는다.</li>
+        <li>확인 시각은 페이지마다 다를 수 있고, 각 표 행에 함께 적혀 있다.</li>
+      </ol>
+    </section>
+
+{{ m.sources_list(sources, asof_date) }}
+
+{{ m.disclaim('출처 페이지가 바뀌면 이 사이트의 조건도 다시 확인한다.') }}
+
+{{ m.mirror_badges(md_href, json_href) }}
+
+    <footer class="foot"><p>사은달력 · {{ asof_date }} 기준</p></footer>
+{% endblock %}

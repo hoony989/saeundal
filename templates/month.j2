@@ -1,0 +1,94 @@
+{% extends "base.j2" %}
+{% import "_macros.j2" as m %}
+{% block content %}
+{{ m.crumb(crumbs, path) }}
+
+    <h1 class="title">{{ page.h1 }}</h1>
+
+{{ m.meta_line(verified_iso, verified_full[5:], changed_iso, changed_full[5:], source_count) }}
+
+    {% if state == 'not_announced' %}
+    <div class="mocknote"><b>발표 전</b> · {{ month_note }}</div>
+    {% elif verified_count == 0 %}
+    <div class="mocknote"><b>수집·검수 중</b> · {{ month_note }}</div>
+    {% endif %}
+
+{{ m.answer(answer, '공식 페이지 확인 · ' ~ checked_short ~ ' KST') }}
+
+{{ m.pitfalls(pitfalls) }}
+
+    {% if verified_count > 0 %}
+    <section class="xsec" id="tiers" aria-label="조건 교차표">
+      <div class="xsec-h"><h2>조건 교차표</h2><span class="cnt">{{ events|length }}건</span></div>
+      <p class="xcap">아래 금액은 모두 <b>쿠폰·할인을 뺀 카드 승인 금액</b>이며, 행마다 공식 원문 링크와 확인 시각을 붙였다.</p>
+      <div class="legend">
+        <span><span class="tag real">실측 확인</span>공식 페이지 원문에서 확인한 조건</span>
+      </div>
+
+      {% for ev in events if ev.verified %}
+      {% for g in ev.groups %}
+      <article class="xcard real" id="{{ ev.id }}{% if ev.groups|length > 1 %}-{{ loop.index }}{% endif %}">
+        <div class="xhead">
+          <span class="issuer {{ ev.chip_cls }}">{{ ev.chip_name }}</span>
+          <h3>{{ ev.title }}</h3>
+          <span class="tag {{ ev.data_tag.cls }}">{{ ev.data_tag.label }}</span>
+        </div>
+        <dl class="xfields">
+          <div class="xrow">
+            <dt>기간</dt>
+            <dd><time datetime="{{ ev.start_iso }}">{{ ev.start }}</time> ~ <time datetime="{{ ev.end_iso }}">{{ ev.end }}</time>
+              {% if ev.sub_periods %}<span class="sub">{% for sp in ev.sub_periods %}{{ sp.label }} {{ sp.start[5:] }}~{{ sp.end[5:] }}{% if not loop.last %} · {% endif %}{% endfor %}</span>{% endif %}</dd>
+          </div>
+          <div class="xrow">
+            <dt>대상 점포</dt>
+            <dd>{% if g.branches %}{{ g.branches|join('·') }} <b>{{ g.branches|length }}개 점</b>{% if g.group_id %} (점포군 {{ g.group_id }}){% endif %}{% else %}공식 안내에 점포 제한 표기 없음{% endif %}</dd>
+          </div>
+          <div class="xrow">
+            <dt>금액 구간</dt>
+            <dd class="tiers">
+              {% for t in g.tiles %}<span class="tier" id="{{ t.id }}"><span class="t-amt num">{{ t.threshold }}</span><span class="t-gift num">{{ t.benefit }}</span></span>
+              {% endfor %}
+            </dd>
+          </div>
+          <div class="xrow">
+            <dt>산정 기준</dt>
+            <dd>{{ g.caption }}{% if ev.limits.per_person %} · {{ ev.limits.per_person }}{% endif %}
+              <span class="sub">{{ ev.requirements|join(' · ') }}</span></dd>
+          </div>
+          <div class="xrow">
+            <dt>제외 조건</dt>
+            <dd>{{ ev.exclusions|join(' · ') }}</dd>
+          </div>
+          <div class="xrow">
+            <dt>근거</dt>
+            <dd>공식 원문에서 확인 · 최종 확인 {{ ev.verified_short }}
+              <details><summary>보기</summary><p>{{ ev.evidence }}</p></details></dd>
+          </div>
+        </dl>
+        <div class="xsrc"><span>출처: {{ ev.sources[0].publisher }} · {{ ev.verified_short }} 확인</span><a class="lnk" href="{{ ev.source_url }}" rel="nofollow noopener">원문 보기</a></div>
+      </article>
+      {% endfor %}
+      {% endfor %}
+    </section>
+    {% endif %}
+
+{{ m.changelog(changelog) }}
+
+    {% if verified_count > 0 %}
+{{ m.sources_list(sources, checked_short) }}
+    {% endif %}
+
+    {% if verified_count == 0 %}
+{{ m.state_box(state, checked_short, targets) }}
+    {% endif %}
+
+{{ m.disclaim('이 페이지는 ' ~ month_label ~ ' 기준으로 정리했고, 확인 시각은 위 메타 줄에 있다.') }}
+
+{{ m.mirror_badges(md_href, json_href) }}
+
+{{ m.monthnav(prev_month, prev_label, next_month, next_label, next_state, page.kind, page.slug) }}
+
+    <footer class="foot">
+      <p>사은달력 · {{ asof_date }} 기준 · 비공식 정리 사이트</p>
+    </footer>
+{% endblock %}

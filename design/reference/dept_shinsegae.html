@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>신세계백화점 2026년 12월 사은행사 조건 — 사은달력</title>
+<link rel="alternate" type="text/markdown" href="/dept/shinsegae/2026-12/index.md">
+<link rel="alternate" type="application/json" href="/api/v1/events/shinsegae-2026-12.json">
+<style>
+@font-face{font-family:'Pretendard';src:url('../../.fonts/Pretendard-Regular.otf') format('opentype');font-weight:400;font-display:swap}
+@font-face{font-family:'Pretendard';src:url('../../.fonts/Pretendard-Medium.otf') format('opentype');font-weight:500;font-display:swap}
+@font-face{font-family:'Pretendard';src:url('../../.fonts/Pretendard-SemiBold.otf') format('opentype');font-weight:600;font-display:swap}
+@font-face{font-family:'Pretendard';src:url('../../.fonts/Pretendard-Bold.otf') format('opentype');font-weight:700;font-display:swap}
+
+:root{
+  --bg:#e8ecf3; --app:#f2f4f8; --paper:#ffffff;
+  --ink:#0f172a; --ink2:#334155; --mute:#64748b; --faint:#94a3b8;
+  --line:#e3e8f0; --line2:#cbd5e1;
+  --accent:#2557d6; --accent-ink:#1c44ad; --accent-soft:#eaf0ff; --accent-line:#c3d5fb;
+  --ok:#0a7a5c; --ok-soft:#e2f5ee; --ok-line:#b4e2d3;
+  --warn:#b45309; --warn-soft:#fef2df; --warn-line:#f5d6a7;
+  --mock:#6d28d9; --mock-soft:#f1ebfe; --mock-line:#dccbfb;
+  --real:#0f766e; --real-soft:#e1f5f2; --real-line:#b0e0d9;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,'D2Coding',monospace;
+  --sans:'Pretendard','Noto Sans CJK KR','Apple SD Gothic Neo',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.num{font-variant-numeric:tabular-nums}
+.app{max-width:430px;margin:0 auto;background:var(--app);min-height:100vh;padding-bottom:30px;position:relative;overflow-x:clip}
+
+/* ── top bar ─────────────────────────── */
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:8px;height:52px;padding:0 14px;background:rgba(255,255,255,.93);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:7px;font-weight:700;font-size:16px;letter-spacing:-.02em;min-width:0}
+.back{flex:0 0 auto;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--app);border:1px solid var(--line);font-size:15px;font-weight:700;color:var(--ink2);line-height:1}
+.mark{flex:0 0 auto;width:27px;height:27px;border-radius:8px;background:linear-gradient(140deg,#2f63e6,#1c44ad);display:grid;place-items:center;color:#fff;box-shadow:0 2px 5px rgba(37,87,214,.28)}
+.asof{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:var(--ink2);background:#fff;border:1px solid var(--line2);border-radius:999px;padding:4px 9px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.asof .dot{width:6px;height:6px;border-radius:50%;background:var(--ok);flex:0 0 auto}
+
+/* ── header ──────────────────────────── */
+.crumb{display:flex;align-items:center;gap:5px;padding:10px 14px 0;font-size:11px;color:var(--mute);white-space:nowrap;overflow:hidden}
+.crumb i{font-style:normal;color:var(--faint)}
+.crumb .cur{color:var(--ink2);font-weight:600}
+.crumb .path{margin-left:auto;font-family:var(--mono);font-size:9.5px;color:var(--faint);white-space:nowrap}
+.nb{white-space:nowrap}
+h1.title{margin:5px 14px 0;font-size:21px;font-weight:700;letter-spacing:-.03em;line-height:1.3}
+.meta{display:flex;flex-wrap:wrap;gap:2px 9px;margin:6px 14px 0;font-size:10.5px;color:var(--mute);font-weight:500}
+.meta b{font-weight:600;color:var(--ink2)}
+.mocknote{margin:9px 14px 0;padding:7px 10px;border-radius:9px;background:var(--mock-soft);border:1px solid var(--mock-line);font-size:10.5px;line-height:1.5;color:#4c1d95}
+.mocknote b{font-weight:700}
+
+/* ── 3-line answer ───────────────────── */
+.answer{margin:10px 14px 0;background:var(--paper);border:1px solid var(--accent-line);border-left:3px solid var(--accent);border-radius:12px;padding:9px 12px 11px;box-shadow:0 1px 2px rgba(15,23,42,.03)}
+.answer-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
+.answer-head .lbl{font-size:11px;font-weight:700;color:var(--accent-ink);background:var(--accent-soft);border-radius:5px;padding:1px 6px;white-space:nowrap}
+.answer-head .src{font-size:10px;color:var(--faint);white-space:nowrap}
+.answer ol{list-style:none;margin:0;padding:0;counter-reset:a}
+.answer li{position:relative;padding-left:19px;font-size:12.5px;line-height:1.5;color:var(--ink2);letter-spacing:-.015em}
+.answer li + li{margin-top:4px}
+.answer li::before{counter-increment:a;content:counter(a);position:absolute;left:0;top:2px;width:14px;height:14px;border-radius:50%;background:var(--accent);color:#fff;font-size:9.5px;font-weight:700;display:grid;place-items:center;line-height:1}
+.answer b{color:var(--ink);font-weight:700}
+
+/* ── pitfalls ────────────────────────── */
+.pitfalls{margin:10px 14px 0;background:#fffdf7;border:1px solid var(--warn-line);border-radius:12px;padding:8px 12px 9px}
+.pitfalls h2{display:flex;align-items:center;gap:6px;margin:0 0 4px;font-size:12px;font-weight:700;color:var(--warn);letter-spacing:-.01em}
+.pitfalls h2 .ico{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;background:var(--warn);color:#fff;font-size:10px;font-weight:800;line-height:1}
+.pitfalls ul{margin:0;padding:0;list-style:none}
+.pitfalls li{position:relative;padding-left:11px;font-size:11.5px;line-height:1.45;color:var(--ink2);letter-spacing:-.015em}
+.pitfalls li + li{margin-top:1.5px}
+.pitfalls li::before{content:"";position:absolute;left:2px;top:6px;width:4px;height:4px;border-radius:50%;background:var(--warn)}
+.pitfalls b{color:var(--ink);font-weight:700}
+.pitfalls .sm{color:var(--faint);font-size:10px}
+
+/* ── tags ────────────────────────────── */
+.tag{display:inline-flex;align-items:center;height:17px;padding:0 5px;border-radius:5px;font-size:9.5px;font-weight:700;white-space:nowrap;letter-spacing:.01em}
+.tag.real{background:var(--real-soft);color:var(--real);border:1px solid var(--real-line)}
+.tag.mock{background:var(--mock-soft);color:var(--mock);border:1px solid var(--mock-line)}
+
+/* ── cross table ─────────────────────── */
+.xsec{margin:15px 14px 0}
+.xsec-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:1px}
+.xsec-h h2{margin:0;font-size:16.5px;font-weight:700;letter-spacing:-.025em}
+.xsec-h .cnt{font-size:11px;color:var(--mute);font-weight:600}
+.xcap{margin:1px 0 6px;font-size:11px;color:var(--mute);line-height:1.5}
+.xcap b{color:var(--ink2);font-weight:600}
+.legend{display:flex;flex-direction:column;gap:3px;margin:0 0 8px;font-size:10.5px;color:var(--mute);line-height:1.4}
+.legend .tag{margin-right:5px;vertical-align:1px}
+
+.xcard{background:var(--paper);border:1px solid var(--line);border-radius:14px;margin-bottom:9px;overflow:hidden;box-shadow:0 1px 2px rgba(15,23,42,.03)}
+.xcard.real{border-color:var(--real-line)}
+.xcard.mock{border-color:var(--mock-line)}
+.xhead{display:flex;align-items:center;gap:6px;padding:9px 12px 8px;border-bottom:1px solid var(--line);flex-wrap:wrap;row-gap:4px}
+.xhead h3{margin:0;font-size:13.5px;font-weight:700;letter-spacing:-.02em;flex:1 1 auto;min-width:0}
+.xhead .tag{flex:0 0 auto}
+.issuer{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;height:21px;padding:0 7px;border-radius:6px;font-size:10.5px;font-weight:700;letter-spacing:.01em;color:#fff;white-space:nowrap}
+.issuer.sh{background:#1d4ed8}
+.issuer.hy{background:#1f2937}
+.issuer.ss{background:#0369a1}
+
+.xfields{margin:0}
+.xrow{display:grid;grid-template-columns:54px minmax(0,1fr);gap:8px;padding:7px 12px 0;font-size:12px;line-height:1.5}
+.xfields > .xrow:last-child{padding-bottom:2px}
+.xrow dt{color:var(--mute);font-weight:600;font-size:11px;padding-top:1px;white-space:nowrap}
+.xrow dd{margin:0;color:var(--ink2);letter-spacing:-.015em;min-width:0}
+.xrow dd b{color:var(--ink);font-weight:700}
+.xrow dd .sub{display:block;color:var(--mute);font-size:10.5px;margin-top:1px;line-height:1.45}
+.xrow dd.tiers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.tier{display:flex;align-items:baseline;justify-content:space-between;gap:4px;background:#f5f8fd;border:1px solid var(--line);border-radius:8px;padding:4px 8px;min-width:0}
+.tier .t-amt{font-size:11px;color:var(--ink2);font-weight:600;white-space:nowrap}
+.tier .t-gift{font-size:13px;font-weight:700;color:var(--accent-ink);white-space:nowrap;letter-spacing:-.01em}
+.xsrc{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 12px 0;padding-top:7px;border-top:1px dashed var(--line2);font-size:10.5px;color:var(--mute)}
+.xsrc .lnk{color:var(--accent);font-weight:600;white-space:nowrap}
+
+/* ── changelog & tables ──────────────── */
+.sec{margin:16px 14px 0}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
+.sec-h h2{margin:0;font-size:15px;font-weight:700;letter-spacing:-.02em}
+.sec-h .meta2{font-size:10.5px;color:var(--mute)}
+.tblwrap{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.tbl{width:100%;border-collapse:collapse;font-size:11.5px;table-layout:fixed}
+.tbl thead th{background:#f8fafc;color:var(--mute);font-size:10.5px;font-weight:600;text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl td{padding:7px 8px;vertical-align:top;border-top:1px solid var(--line);color:var(--ink2);line-height:1.45;letter-spacing:-.01em}
+.tbl tbody tr:first-child td{border-top:0}
+.tbl .c-time{width:74px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap;font-size:10.5px}
+.tbl .c-item{width:72px;font-weight:700;color:var(--ink)}
+.tbl th.c-time,.tbl th.c-item{padding-left:8px}
+
+/* ── sources ─────────────────────────── */
+.src-item{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px 11px 9px;margin-top:6px}
+.src-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.src-pub{font-size:11.5px;font-weight:700;color:var(--ink)}
+.src-when{font-size:10px;color:var(--faint);white-space:nowrap;font-variant-numeric:tabular-nums}
+.src-title{font-size:12.5px;font-weight:600;margin-top:1px;letter-spacing:-.01em}
+.src-url{display:block;margin-top:2px;font-family:var(--mono);font-size:10px;color:var(--accent);line-height:1.45;overflow-wrap:anywhere}
+
+/* ── disclaimer / footer ─────────────── */
+.disclaim{margin:12px 14px 0;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:10.5px;color:var(--mute);line-height:1.55}
+.disclaim b{color:var(--ink2)}
+.disclaim .mono{font-family:var(--mono);font-size:10px}
+.mbadges{display:flex;flex-wrap:wrap;gap:6px;margin:10px 14px 0}
+.mb{display:inline-flex;align-items:center;gap:6px;height:29px;padding:0 9px 0 6px;border-radius:8px;background:#fff;border:1px solid var(--line2);font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.mb b{display:inline-flex;align-items:center;justify-content:center;height:17px;padding:0 5px;border-radius:4px;background:var(--accent-soft);color:var(--accent-ink);font-size:9px;letter-spacing:.02em}
+.monthnav{display:flex;gap:7px;margin:12px 14px 0}
+.monthnav a{flex:1 1 0;display:flex;align-items:center;justify-content:center;height:36px;background:var(--paper);border:1px solid var(--line);border-radius:10px;font-size:12px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.monthnav a.next{color:var(--accent-ink);border-color:var(--accent-line);background:var(--accent-soft)}
+.foot{padding:14px 16px 0;text-align:center}
+.foot p{margin:0;font-size:10px;color:var(--faint);line-height:1.55}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <a class="back" href="home.html" aria-label="홈으로">←</a>
+      <span class="mark" aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><rect x="1.6" y="3" width="12.8" height="11.4" rx="2.4" stroke="currentColor" stroke-width="1.6"/><path d="M1.6 6.4h12.8M5 1.4v3M11 1.4v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5.2 10.1l1.9 1.9 3.8-3.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span>사은달력</span>
+    </div>
+    <span class="asof"><span class="dot"></span><time datetime="2026-12-17">2026-12-17 기준</time></span>
+  </header>
+
+  <main>
+    <nav class="crumb" aria-label="경로">
+      <a href="home.html">사은달력</a><i>›</i><span>신세계백화점</span><i>›</i><span class="cur">2026년 12월</span>
+      <span class="path">/dept/shinsegae/2026-12/</span>
+    </nav>
+
+    <h1 class="title">신세계백화점 12월 사은행사</h1>
+
+    <p class="meta">
+      <span>최종 확인 <b><time datetime="2026-12-17T09:00:00+09:00">12-17 09:00</time></b></span>
+      <span>마지막 변경 <b><time datetime="2026-12-16T18:20:00+09:00">12-16 18:20</time></b></span>
+      <span>공식 출처 <b>3</b></span>
+      <span>비공식 정리</span>
+    </p>
+
+    <div class="mocknote"><b>디자인 시안</b> · 표의 <b>신한 5MAZING</b> 행만 실제 공개 페이지(2026-02 회차) 원문 기준이고, 나머지 수치·기간은 시안용 가상 데이터입니다.</div>
+
+    <!-- 3줄 답변 -->
+    <section class="answer" id="answer" aria-label="3줄 답변">
+      <div class="answer-head"><span class="lbl">3줄 답변</span><span class="src">공식 페이지에서 확인 · 12-17 09:00 KST</span></div>
+      <ol>
+        <li>신세계백화점 <b>12월 사은·상품권 행사는 4건</b><span class="nb">(진행 2 · 예정 2)</span>이다. 대표는 신한카드 <b>5MAZING 카드 페스타</b>.</li>
+        <li>점포군 A 6개 점 · 당일 <b>200만↑ 14만R / 300만↑ 21만R / 500만↑ 35만R / 1,000만↑ 70만R</b> · 증정은 <b>신백리워드(R) 포인트</b>. 기간 2/19~22 · 2/27~3/2.</li>
+        <li><b>체크카드·식품·생활·코스메틱·일부 해외 명품·임대 매장은 제외</b>. 쿠폰·세일리지 할인을 뺀 카드 승인 금액 기준.</li>
+      </ol>
+    </section>
+
+    <!-- 제외 조건 -->
+    <section class="pitfalls" id="pitfalls" aria-label="틀리기 쉬운 제외 조건">
+      <h2><span class="ico">!</span>틀리기 쉬운 제외 조건</h2>
+      <ul>
+        <li><b>'신세계 제휴' 신한카드만</b> — 타사 카드 결제 제외</li>
+        <li><b>체크카드 제외</b> — 2만 원 캐시백 대상 아님</li>
+        <li><b>법인카드 제외</b> — 개인 명의 카드만 인정 <span class="sm">시안</span></li>
+        <li><b>일부 명품·가전 브랜드 제외</b> <span class="sm">시안</span></li>
+        <li><b>식품·생활·코스메틱·임대 매장 제외</b></li>
+        <li><b>지류 상품권 아님</b> — 신백리워드(R) 포인트</li>
+        <li><b>할인가 아님</b> — 쿠폰·세일리지 뺀 카드 승인 금액</li>
+        <li><b>1인 1회</b> · 하위 기간만 적용(2/19~22, 2/27~3/2)</li>
+      </ul>
+    </section>
+
+    <!-- 조건 교차표 -->
+    <section class="xsec" id="tiers" aria-label="조건 교차표">
+      <div class="xsec-h"><h2>조건 교차표</h2><span class="cnt">카드사 3곳</span></div>
+      <p class="xcap">당일 · 단일 브랜드 · 쿠폰·세일리지 할인을 뺀 <b>카드 승인 금액</b> 기준</p>
+      <div class="legend">
+        <span><span class="tag real">실측 확인 예시</span>신한 5MAZING · 2026-02 회차 공식 원문</span>
+        <span><span class="tag mock">시안 예시</span>현대·삼성카드 행은 가상 데이터</span>
+      </div>
+
+      <!-- 신한 (실제 확인 데이터) -->
+      <article class="xcard real" id="r-shinhan">
+        <div class="xhead">
+          <span class="issuer sh">신한카드</span>
+          <h3>신세계 5MAZING 카드 페스타</h3>
+          <span class="tag real">실측 확인 예시 · 02회차</span>
+        </div>
+        <dl class="xfields">
+          <div class="xrow">
+            <dt>기간</dt>
+            <dd><time datetime="2026-02-19">2026-02-19</time> ~ <time datetime="2026-03-02">03-02</time>
+              <span class="sub">사은 2/19~22 · 2/27~3/2 / 2만 원 캐시백은 2/19~22(4일)</span></dd>
+          </div>
+          <div class="xrow">
+            <dt>대상 점포</dt>
+            <dd>강남·대구·대전 Art&amp;Science·본점·센텀시티·타임스퀘어 <b>6개 점</b> (점포군 A)
+              <span class="sub">나머지 7개 점: 30/60/100만↑ → 2/4/7만R (가을 회차 보도)</span></dd>
+          </div>
+          <div class="xrow">
+            <dt>금액 구간</dt>
+            <dd class="tiers">
+              <span class="tier"><span class="t-amt num">200만↑</span><span class="t-gift num">14만R</span></span>
+              <span class="tier"><span class="t-amt num">300만↑</span><span class="t-gift num">21만R</span></span>
+              <span class="tier"><span class="t-amt num">500만↑</span><span class="t-gift num">35만R</span></span>
+              <span class="tier"><span class="t-amt num">1,000만↑</span><span class="t-gift num">70만R</span></span>
+            </dd>
+          </div>
+          <div class="xrow">
+            <dt>증정 혜택</dt>
+            <dd><b>신백리워드(R) 포인트</b> · 1인 1회
+              <span class="sub">지류·모바일 상품권이 아님</span></dd>
+          </div>
+          <div class="xrow">
+            <dt>제외 조건</dt>
+            <dd>식품·생활·코스메틱·일부 해외 유명 브랜드·임대 매장
+              <span class="sub">'신세계 제휴' 신한카드만 · 캐시백은 체크카드 제외</span></dd>
+          </div>
+          <div class="xrow">
+            <dt>산정 기준</dt>
+            <dd>당일 · 단일 브랜드 · 쿠폰·세일리지 할인 제외 카드 승인 금액</dd>
+          </div>
+        </dl>
+        <div class="xsrc"><span>출처: 신한카드 공식 이벤트 페이지</span><span class="lnk">원문 보기</span></div>
+      </article>
+
+      <!-- 현대 (시안 예시) -->
+      <article class="xcard mock" id="r-hyundai">
+        <div class="xhead">
+          <span class="issuer hy">현대카드</span>
+          <h3>신세계 12월 현대카드 사은</h3>
+          <span class="tag mock">시안 예시</span>
+        </div>
+        <dl class="xfields">
+          <div class="xrow">
+            <dt>기간</dt>
+            <dd><time datetime="2026-12-19">12/19</time> ~ <time datetime="2026-12-28">12/28</time> (10일)</dd>
+          </div>
+          <div class="xrow">
+            <dt>대상 점포</dt>
+            <dd>전점 (점포군 구분 없음)</dd>
+          </div>
+          <div class="xrow">
+            <dt>금액 구간</dt>
+            <dd class="tiers">
+              <span class="tier"><span class="t-amt num">100만↑</span><span class="t-gift num">5만R</span></span>
+              <span class="tier"><span class="t-amt num">200만↑</span><span class="t-gift num">12만R</span></span>
+              <span class="tier"><span class="t-amt num">300만↑</span><span class="t-gift num">17만R</span></span>
+              <span class="tier"><span class="t-amt num">500만↑</span><span class="t-gift num">20만R</span></span>
+            </dd>
+          </div>
+          <div class="xrow">
+            <dt>증정 혜택</dt>
+            <dd><b>신세계 모바일상품권</b></dd>
+          </div>
+          <div class="xrow">
+            <dt>제외 조건</dt>
+            <dd>체크카드·법인카드·식품관·임대 매장·일부 명품 브랜드</dd>
+          </div>
+          <div class="xrow">
+            <dt>산정 기준</dt>
+            <dd>당일 합산 · 쿠폰·세일 할인 제외 금액</dd>
+          </div>
+        </dl>
+        <div class="xsrc"><span>시안용 가상 데이터</span><span>예시</span></div>
+      </article>
+
+      <!-- 삼성 (시안 예시) -->
+      <article class="xcard mock" id="r-samsung">
+        <div class="xhead">
+          <span class="issuer ss">삼성카드</span>
+          <h3>신세계 12월 삼성카드 상품권 사은</h3>
+          <span class="tag mock">시안 예시</span>
+        </div>
+        <dl class="xfields">
+          <div class="xrow">
+            <dt>기간</dt>
+            <dd><time datetime="2026-12-13">12/13</time> ~ <time datetime="2026-12-22">12/22</time> (10일)</dd>
+          </div>
+          <div class="xrow">
+            <dt>대상 점포</dt>
+            <dd>전점 (점포군 구분 없음)</dd>
+          </div>
+          <div class="xrow">
+            <dt>금액 구간</dt>
+            <dd class="tiers">
+              <span class="tier"><span class="t-amt num">200만↑</span><span class="t-gift num">12만R</span></span>
+              <span class="tier"><span class="t-amt num">300만↑</span><span class="t-gift num">18만R</span></span>
+              <span class="tier"><span class="t-amt num">500만↑</span><span class="t-gift num">24만R</span></span>
+              <span class="tier"><span class="t-amt num">1,000만↑</span><span class="t-gift num">35만R</span></span>
+            </dd>
+          </div>
+          <div class="xrow">
+            <dt>증정 혜택</dt>
+            <dd><b>신백리워드(R) 포인트</b></dd>
+          </div>
+          <div class="xrow">
+            <dt>제외 조건</dt>
+            <dd>체크카드·법인카드·가전 일부 브랜드·임대 매장</dd>
+          </div>
+          <div class="xrow">
+            <dt>산정 기준</dt>
+            <dd>당일 · 단일 브랜드 · 카드 승인 금액</dd>
+          </div>
+        </dl>
+        <div class="xsrc"><span>시안용 가상 데이터</span><span>예시</span></div>
+      </article>
+    </section>
+
+    <!-- 변경 이력 -->
+    <section class="sec" id="changelog" aria-label="변경 이력">
+      <div class="sec-h"><h2>변경 이력</h2><span class="meta2">마지막 변경 12-16 18:20</span></div>
+      <div class="tblwrap">
+        <table class="tbl">
+          <thead>
+            <tr><th class="c-time" scope="col">일시</th><th class="c-item" scope="col">항목</th><th scope="col">변경 내용</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="c-time"><time datetime="2026-12-16T18:20:00+09:00">12-16 18:20</time></td>
+              <td class="c-item">신한 5MAZING</td>
+              <td>조건 추가 — 6개 점 200/300/500/1,000만↑ → 14/21/35/70만R</td>
+            </tr>
+            <tr>
+              <td class="c-time"><time datetime="2026-12-15T09:00:00+09:00">12-15 09:00</time></td>
+              <td class="c-item">현대카드</td>
+              <td>12월 행사 등록(시안) — 100만↑ 5만R · 최대 20만R</td>
+            </tr>
+            <tr>
+              <td class="c-time"><time datetime="2026-12-12T07:30:00+09:00">12-12 07:30</time></td>
+              <td class="c-item">삼성카드</td>
+              <td>하위 기간 추가(시안) — 12/13~22 · 최대 35만R</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 공식 출처 -->
+    <section class="sec" id="sources" aria-label="공식 출처">
+      <div class="sec-h"><h2>공식 출처 <span class="cnt" style="font-size:11px;color:var(--mute);font-weight:600">3건</span></h2><span class="meta2">12-17 09:00 확인</span></div>
+
+      <div class="src-item">
+        <div class="src-top"><span class="src-pub">신한카드</span><span class="src-when">12-17 09:00 확인</span></div>
+        <div class="src-title">'신세계 5MAZING 카드 페스타' 이벤트 안내 (2026-02)</div>
+        <a class="src-url" href="https://www.shinhancard.com/pconts/html/benefit/event/1237639_2239.html" rel="nofollow">www.shinhancard.com/pconts/html/benefit/event/1237639_2239.html</a>
+      </div>
+
+      <div class="src-item">
+        <div class="src-top"><span class="src-pub">신한카드</span><span class="src-when">12-17 09:00 확인</span></div>
+        <div class="src-title">'신세계 5MAZING' 이벤트 안내 (2026-08)</div>
+        <a class="src-url" href="https://www.shinhancard.com/pconts/html/benefit/event/2014080_2239.html" rel="nofollow">www.shinhancard.com/pconts/html/benefit/event/2014080_2239.html</a>
+      </div>
+
+      <div class="src-item">
+        <div class="src-top"><span class="src-pub">신세계백화점</span><span class="src-when">12-17 09:00 확인</span></div>
+        <div class="src-title">2026 VIP 클럽 가이드 — 결제수단별 실적 인정률</div>
+        <a class="src-url" href="https://deptmapp.shinsegae.com/service/vipclub/guide_2026.do" rel="nofollow">deptmapp.shinsegae.com/service/vipclub/guide_2026.do</a>
+      </div>
+    </section>
+
+    <!-- 면책 -->
+    <section class="disclaim" aria-label="면책">
+      <p>사은달력은 백화점·카드사와 무관한 <b>비공식 정리 사이트</b>입니다. 모든 혜택·기간은 각 사 공식 안내가 우선합니다. 이 페이지는 <b>디자인 시안</b>이며, '실측 확인 예시'가 붙은 신한 5MAZING 행 외의 수치는 시안용 가상 데이터입니다.</p>
+      <p style="margin-top:4px">정정 요청 <span class="mono">/about/corrections/</span> · 수집·검수 방법 <span class="mono">/about/methodology/</span></p>
+    </section>
+
+    <!-- 미러 배지 -->
+    <div class="mbadges" aria-label="AI·개발자용 미러">
+      <a class="mb" href="/dept/shinsegae/2026-12/index.md"><b>MD</b>index.md</a>
+      <a class="mb" href="/api/v1/events/shinsegae-2026-12.json"><b>{ }</b>events.json</a>
+      <a class="mb" href="/changes/feed.xml"><b>XML</b>feed.xml</a>
+    </div>
+
+    <!-- 월 이동 -->
+    <nav class="monthnav" aria-label="다른 달">
+      <a href="#">← 2026년 11월</a>
+      <a class="next" href="#">2027년 1월 · 발표 전 →</a>
+    </nav>
+
+    <footer class="foot">
+      <p>사은달력 · 2026-12-17 기준 · 디자인 시안(수치는 예시)</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>사은달력 — 2026년 12월 사은행사 한눈에</title>
+<link rel="alternate" type="application/json" href="/api/v1/events.json">
+<link rel="alternate" type="text/markdown" href="/index.md">
+<style>
+@font-face{font-family:'Pretendard';src:url('../../.fonts/Pretendard-Regular.otf') format('opentype');font-weight:400;font-display:swap}
+@font-face{font-family:'Pretendard';src:url('../../.fonts/Pretendard-Medium.otf') format('opentype');font-weight:500;font-display:swap}
+@font-face{font-family:'Pretendard';src:url('../../.fonts/Pretendard-SemiBold.otf') format('opentype');font-weight:600;font-display:swap}
+@font-face{font-family:'Pretendard';src:url('../../.fonts/Pretendard-Bold.otf') format('opentype');font-weight:700;font-display:swap}
+
+:root{
+  --bg:#e8ecf3; --app:#f2f4f8; --paper:#ffffff;
+  --ink:#0f172a; --ink2:#334155; --mute:#64748b; --faint:#94a3b8;
+  --line:#e3e8f0; --line2:#cbd5e1;
+  --accent:#2557d6; --accent-ink:#1c44ad; --accent-soft:#eaf0ff; --accent-line:#c3d5fb;
+  --ok:#0a7a5c; --ok-soft:#e2f5ee; --ok-line:#b4e2d3;
+  --warn:#b45309; --warn-soft:#fef2df; --warn-line:#f5d6a7;
+  --danger:#b42318; --danger-soft:#fdecea;
+  --mock:#6d28d9; --mock-soft:#f1ebfe; --mock-line:#dccbfb;
+  --real:#0f766e; --real-soft:#e1f5f2; --real-line:#b0e0d9;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,'D2Coding',monospace;
+  --sans:'Pretendard','Noto Sans CJK KR','Apple SD Gothic Neo',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.num{font-variant-numeric:tabular-nums}
+.app{max-width:430px;margin:0 auto;background:var(--app);min-height:100vh;padding-bottom:28px;position:relative;overflow-x:clip}
+
+/* ── top bar ─────────────────────────── */
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:8px;height:52px;padding:0 14px;background:rgba(255,255,255,.93);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:7px;font-weight:700;font-size:16.5px;letter-spacing:-.02em;min-width:0}
+.mark{flex:0 0 auto;width:27px;height:27px;border-radius:8px;background:linear-gradient(140deg,#2f63e6,#1c44ad);display:grid;place-items:center;color:#fff;box-shadow:0 2px 5px rgba(37,87,214,.28)}
+.beta{font-size:10px;font-weight:700;color:var(--mock);background:var(--mock-soft);border:1px solid var(--mock-line);border-radius:5px;padding:1px 5px;letter-spacing:0}
+.asof{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:var(--ink2);background:#fff;border:1px solid var(--line2);border-radius:999px;padding:4px 9px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.asof .dot{width:6px;height:6px;border-radius:50%;background:var(--ok);flex:0 0 auto}
+
+/* ── month summary ───────────────────── */
+.month{padding:15px 14px 2px}
+.eyebrow{margin:0 0 3px;font-size:11.5px;font-weight:600;color:var(--mute);letter-spacing:.01em}
+.eyebrow i{font-style:normal;color:var(--faint);margin:0 3px}
+.month h1{margin:0 0 11px;font-size:21px;font-weight:700;letter-spacing:-.025em;line-height:1.25}
+.month h1 em{font-style:normal;font-size:26px;font-weight:700;color:var(--accent);letter-spacing:-.02em;margin:0 1px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:9px 10px 8px;display:flex;flex-direction:column;gap:1px;min-width:0}
+.stat-n{font-size:21px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.stat-l{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;color:var(--mute);white-space:nowrap}
+.stat-l::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;flex:0 0 auto}
+.stat.on .stat-l{color:var(--ok)} .stat.on .stat-n{color:var(--ok)}
+.stat.up .stat-l{color:var(--accent-ink)} .stat.up .stat-n{color:var(--accent-ink)}
+.stat.soon .stat-l{color:var(--warn)} .stat.soon .stat-n{color:var(--warn)}
+
+/* ── filter chips ────────────────────── */
+.chips{display:flex;gap:6px;padding:12px 14px 10px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;height:29px;padding:0 12px;border-radius:999px;background:var(--paper);border:1px solid var(--line2);font-size:12.5px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* ── dept summary cards ──────────────── */
+.depts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:0 14px}
+.dept{display:block;background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:10px 10px 9px;min-width:0;box-shadow:0 1px 2px rgba(15,23,42,.03)}
+.dept-top{display:flex;align-items:baseline;justify-content:space-between;gap:4px}
+.dept-name{font-size:12.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.dept-cnt{font-size:10.5px;font-weight:600;color:var(--mute);white-space:nowrap}
+.dept-max{margin-top:5px;font-size:10.5px;color:var(--mute);font-weight:500;white-space:nowrap}
+.dept-max b{display:block;font-size:17.5px;font-weight:700;color:var(--ink);letter-spacing:-.02em;line-height:1.2;margin-top:1px}
+.dept-foot{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}
+.mini{display:inline-flex;align-items:center;height:18px;padding:0 5px;border-radius:5px;font-size:10px;font-weight:700;white-space:nowrap}
+.mini.on{background:var(--ok-soft);color:var(--ok)}
+.mini.up{background:var(--accent-soft);color:var(--accent-ink)}
+
+/* ── section heads ───────────────────── */
+.sechead{display:flex;align-items:baseline;justify-content:space-between;padding:18px 14px 7px}
+.sechead h2{margin:0;font-size:15px;font-weight:700;letter-spacing:-.02em}
+.sechead span{font-size:11px;color:var(--mute);font-weight:500}
+
+/* ── event list ──────────────────────── */
+.block{margin:0 14px 12px;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(15,23,42,.03)}
+.block-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px 9px;border-bottom:1px solid var(--line);background:#fbfcfe}
+.block-h h3{margin:0;font-size:13.5px;font-weight:700;letter-spacing:-.015em;display:flex;align-items:center;gap:6px}
+.block-h h3 .cnt{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--app);color:var(--ink2);font-size:10.5px;font-weight:700}
+.more{font-size:11.5px;font-weight:700;color:var(--accent);white-space:nowrap}
+.ev{display:block;padding:10px 12px;border-top:1px solid var(--line)}
+.ev:first-of-type{border-top:0}
+.ev-t{display:flex;align-items:center;gap:6px;min-width:0}
+.issuer{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;height:19px;padding:0 6px;border-radius:5px;font-size:10px;font-weight:700;letter-spacing:.01em;color:#fff;background:#334155}
+.issuer.simple{background:#0f766e}
+.issuer.sh{background:#1d4ed8}
+.issuer.hy{background:#1f2937}
+.issuer.ss{background:#0369a1}
+.issuer.kb{background:#b45309}
+.issuer.hn{background:#0a7a5c}
+.issuer.lt{background:#be123c}
+.ev-name{flex:1 1 auto;min-width:0;font-size:13.5px;font-weight:700;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev-m{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:3px}
+.ev-benefit{font-size:11.5px;font-weight:600;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev-date{font-size:11px;color:var(--mute);font-weight:500;white-space:nowrap;flex:0 0 auto}
+
+.st{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;height:21px;padding:0 7px;border-radius:999px;font-size:10.5px;font-weight:700;white-space:nowrap}
+.st::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+.st.on{background:var(--ok-soft);color:var(--ok)}
+.st.up{background:var(--accent-soft);color:var(--accent-ink)}
+.st.soon{background:var(--warn-soft);color:var(--warn)}
+
+/* ── issuer grid ─────────────────────── */
+.igrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:0 14px}
+.icard{display:block;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:9px 10px;min-width:0}
+.icard-top{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:12.5px;font-weight:700}
+.icard-top span{font-size:10.5px;color:var(--mute);font-weight:600}
+.icard-max{margin-top:3px;font-size:12px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.icard-max b{font-weight:700;color:var(--ink)}
+
+/* ── mirror badges ───────────────────── */
+.mirror{margin:18px 14px 0;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px}
+.mirror h2{margin:0 0 8px;font-size:12px;font-weight:700;color:var(--ink2);display:flex;align-items:center;gap:6px}
+.mirror h2::before{content:"";width:3px;height:11px;border-radius:2px;background:var(--accent)}
+.mbadges{display:flex;flex-wrap:wrap;gap:6px}
+.mb{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 9px 0 7px;border-radius:8px;background:#f8fafc;border:1px solid var(--line2);font-family:var(--mono);font-size:11px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.mb b{display:inline-flex;align-items:center;justify-content:center;height:18px;padding:0 5px;border-radius:4px;background:var(--accent-soft);color:var(--accent-ink);font-size:9.5px;font-family:var(--mono);letter-spacing:.02em}
+.mirror p{margin:8px 0 0;font-size:11px;color:var(--mute);line-height:1.5}
+
+/* ── footer ──────────────────────────── */
+.foot{padding:16px 16px 0;text-align:center}
+.foot p{margin:0 0 4px;font-size:10.5px;color:var(--mute);line-height:1.55}
+.foot .foot-meta{color:var(--faint);font-size:10px}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><rect x="1.6" y="3" width="12.8" height="11.4" rx="2.4" stroke="currentColor" stroke-width="1.6"/><path d="M1.6 6.4h12.8M5 1.4v3M11 1.4v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5.2 10.1l1.9 1.9 3.8-3.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span>사은달력</span>
+      <span class="beta">시안</span>
+    </div>
+    <span class="asof"><span class="dot"></span><time datetime="2026-12-17">2026-12-17 기준</time></span>
+  </header>
+
+  <main>
+    <!-- 이번 달 요약 -->
+    <section class="month" aria-label="이번 달 요약">
+      <p class="eyebrow">2026년 12월<i>·</i>백화점 3사 · 카드사 6곳</p>
+      <h1>이번 달 사은행사 <em class="num">9</em>건</h1>
+      <div class="stats">
+        <div class="stat on"><span class="stat-n num">5</span><span class="stat-l">진행 중</span></div>
+        <div class="stat up"><span class="stat-n num">4</span><span class="stat-l">예정</span></div>
+        <div class="stat soon"><span class="stat-n num">1</span><span class="stat-l">이번 주 마감</span></div>
+      </div>
+    </section>
+
+    <!-- 필터 -->
+    <nav class="chips" aria-label="백화점·카드사 필터">
+      <a class="chip on" href="#">전체</a>
+      <a class="chip" href="#dept-shinsegae">신세계</a>
+      <a class="chip" href="#dept-hyundai">현대</a>
+      <a class="chip" href="#dept-lotte">롯데</a>
+      <a class="chip" href="#cards">카드사</a>
+    </nav>
+
+    <!-- 백화점 3사 요약 -->
+    <section class="depts" aria-label="백화점 3사 요약">
+      <a class="dept" href="dept_shinsegae.html">
+        <div class="dept-top"><span class="dept-name">신세계</span><span class="dept-cnt num">4건</span></div>
+        <div class="dept-max">최대<b class="num">70만R</b></div>
+        <div class="dept-foot"><span class="mini on">진행 2</span><span class="mini up">예정 2</span></div>
+      </a>
+      <a class="dept" href="#dept-hyundai">
+        <div class="dept-top"><span class="dept-name">현대</span><span class="dept-cnt num">3건</span></div>
+        <div class="dept-max">최대<b class="num">25만R</b></div>
+        <div class="dept-foot"><span class="mini on">진행 2</span><span class="mini up">예정 1</span></div>
+      </a>
+      <a class="dept" href="#dept-lotte">
+        <div class="dept-top"><span class="dept-name">롯데</span><span class="dept-cnt num">2건</span></div>
+        <div class="dept-max">최대<b class="num">20만R</b></div>
+        <div class="dept-foot"><span class="mini on">진행 1</span><span class="mini up">예정 1</span></div>
+      </a>
+    </section>
+
+    <!-- 이번 달 일정 -->
+    <div class="sechead">
+      <h2>이번 달 일정</h2>
+      <span>2026-12-17 기준 · 시안 데이터</span>
+    </div>
+
+    <!-- 신세계 -->
+    <section class="block" id="dept-shinsegae" aria-label="신세계백화점">
+      <div class="block-h">
+        <h3>신세계백화점 <span class="cnt num">4</span></h3>
+        <a class="more" href="dept_shinsegae.html">12월 상세 →</a>
+      </div>
+
+      <a class="ev" href="dept_shinsegae.html">
+        <div class="ev-t"><span class="issuer sh">신한</span><span class="ev-name">5MAZING 카드 페스타</span><span class="st up">예정 D-2</span></div>
+        <div class="ev-m"><span class="ev-benefit num">200만↑ 14만R · 최대 70만R</span><span class="ev-date num">12/19~22 · 27~30</span></div>
+      </a>
+
+      <a class="ev" href="#">
+        <div class="ev-t"><span class="issuer ss">삼성</span><span class="ev-name">신세계 상품권 사은</span><span class="st on">진행 중</span></div>
+        <div class="ev-m"><span class="ev-benefit num">200만↑ 12만R · 최대 35만R</span><span class="ev-date num">12/13~22</span></div>
+      </a>
+
+      <a class="ev" href="#">
+        <div class="ev-t"><span class="issuer hy">현대</span><span class="ev-name">신세계 위클리 사은</span><span class="st up">예정 D-2</span></div>
+        <div class="ev-m"><span class="ev-benefit num">100만↑ 5만R · 최대 20만R</span><span class="ev-date num">12/19~28</span></div>
+      </a>
+
+      <a class="ev" href="#">
+        <div class="ev-t"><span class="issuer simple">신세계</span><span class="ev-name">크리스마스 프로모션</span><span class="st on">진행 중</span></div>
+        <div class="ev-m"><span class="ev-benefit">브랜드별 최대 10%</span><span class="ev-date num">~12/25</span></div>
+      </a>
+    </section>
+
+    <!-- 현대 -->
+    <section class="block" id="dept-hyundai" aria-label="현대백화점">
+      <div class="block-h">
+        <h3>현대백화점 <span class="cnt num">3</span></h3>
+        <a class="more" href="#">12월 상세 →</a>
+      </div>
+
+      <a class="ev" href="#">
+        <div class="ev-t"><span class="issuer simple">현대백화점</span><span class="ev-name">겨울 정기 사은</span><span class="st on">진행 중</span></div>
+        <div class="ev-m"><span class="ev-benefit num">100만↑ 5만R · 최대 25만R</span><span class="ev-date num">12/12~21</span></div>
+      </a>
+
+      <a class="ev" href="#">
+        <div class="ev-t"><span class="issuer kb">KB국민</span><span class="ev-name">더현대 카드 사은</span><span class="st up">예정 D-1</span></div>
+        <div class="ev-m"><span class="ev-benefit num">150만↑ 8만R · 최대 24만R</span><span class="ev-date num">12/18~27</span></div>
+      </a>
+
+      <a class="ev" href="#">
+        <div class="ev-t"><span class="issuer hn">하나</span><span class="ev-name">현대백화점 카드 사은</span><span class="st on">진행 중</span></div>
+        <div class="ev-m"><span class="ev-benefit num">100만↑ 5만R · 최대 10만R</span><span class="ev-date num">12/15~24</span></div>
+      </a>
+    </section>
+
+    <!-- 롯데 -->
+    <section class="block" id="dept-lotte" aria-label="롯데백화점">
+      <div class="block-h">
+        <h3>롯데백화점 <span class="cnt num">2</span></h3>
+        <a class="more" href="#">12월 상세 →</a>
+      </div>
+
+      <a class="ev" href="#">
+        <div class="ev-t"><span class="issuer simple">롯데백화점</span><span class="ev-name">롯데 겨울 사은</span><span class="st soon">이번 주 마감 D-3</span></div>
+        <div class="ev-m"><span class="ev-benefit num">100만↑ 5만R · 최대 15만R</span><span class="ev-date num">12/11~20</span></div>
+      </a>
+
+      <a class="ev" href="#">
+        <div class="ev-t"><span class="issuer sh">신한</span><span class="ev-name">롯데 카드 사은</span><span class="st up">예정 D-2</span></div>
+        <div class="ev-m"><span class="ev-benefit num">200만↑ 10만R · 최대 20만R</span><span class="ev-date num">12/19~28</span></div>
+      </a>
+    </section>
+
+    <!-- 카드사별 -->
+    <div class="sechead" id="cards">
+      <h2>카드사별 이번 달</h2>
+      <span>6곳 · 8건</span>
+    </div>
+    <section class="igrid" aria-label="카드사별 이번 달">
+      <a class="icard" href="#">
+        <div class="icard-top">신한 <span class="num">2건</span></div>
+        <div class="icard-max">최대 <b class="num">70만R</b></div>
+      </a>
+      <a class="icard" href="#">
+        <div class="icard-top">현대 <span class="num">2건</span></div>
+        <div class="icard-max">최대 <b class="num">25만R</b></div>
+      </a>
+      <a class="icard" href="#">
+        <div class="icard-top">삼성 <span class="num">1건</span></div>
+        <div class="icard-max">최대 <b class="num">35만R</b></div>
+      </a>
+      <a class="icard" href="#">
+        <div class="icard-top">KB국민 <span class="num">1건</span></div>
+        <div class="icard-max">최대 <b class="num">24만R</b></div>
+      </a>
+      <a class="icard" href="#">
+        <div class="icard-top">하나 <span class="num">1건</span></div>
+        <div class="icard-max">최대 <b class="num">10만R</b></div>
+      </a>
+      <a class="icard" href="#">
+        <div class="icard-top">롯데 <span class="num">1건</span></div>
+        <div class="icard-max">최대 <b class="num">15만R</b></div>
+      </a>
+    </section>
+
+    <!-- AI·개발자용 미러 -->
+    <section class="mirror" aria-label="AI·개발자용 미러">
+      <h2>AI·개발자용 미러</h2>
+      <div class="mbadges">
+        <a class="mb" href="/api/v1/events.json"><b>{ }</b>events.json</a>
+        <a class="mb" href="/index.md"><b>MD</b>index.md</a>
+        <a class="mb" href="/changes/feed.xml"><b>XML</b>변경 이력</a>
+        <a class="mb" href="/sources/"><b>SRC</b>출처</a>
+      </div>
+      <p>표·요약과 같은 내용을 JSON·Markdown으로 바로 열 수 있습니다. 확인 시각과 출처 URL을 함께 담습니다.</p>
+    </section>
+
+    <footer class="foot">
+      <p>사은달력은 백화점·카드사와 무관한 비공식 정리 사이트입니다. 혜택은 각 사 공식 안내가 우선합니다.</p>
+      <p class="foot-meta">디자인 시안 · 2026-12-17 · 수치는 모두 예시 데이터</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>
